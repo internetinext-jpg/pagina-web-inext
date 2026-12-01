@@ -349,7 +349,7 @@ test("la empresa se identifica con su razón social y un RUC válido", () => {
   // ARCOTEL y la ley de datos piden decir quién presta el servicio. La marca es INEXT;
   // la empresa detrás es Continentv Cia. Ltda.
   const RAZON = "Continentv Cia. Ltda.", RUC = "1091708163001";
-  for (const p of ["index.html", "informacion-regulatoria.html", "prueba-de-velocidad.html"]) {
+  for (const p of PAGINAS) {
     const h = leer(p);
     assert.ok(h.includes(RAZON) && h.includes(RUC), `${p} no muestra la razón social y el RUC`);
   }
