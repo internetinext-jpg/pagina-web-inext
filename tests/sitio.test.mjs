@@ -370,6 +370,15 @@ test("la empresa se identifica con su razón social y un RUC válido", () => {
   assert.ok(RUC.endsWith("001"));
 });
 
+test("los clientes llegan al club de beneficios desde el menú y el pie", () => {
+  // Somos+ vive en su propio subdominio: aquí solo se enlaza, no se construye.
+  const h = leer("index.html");
+  const menu = h.match(/<nav class="nav__links"[\s\S]*?<\/nav>/)[0];
+  assert.match(menu, /href="https:\/\/beneficios\.somosinext\.com">Beneficios</);
+  assert.match(h.match(/<nav class="menu-movil"[\s\S]*?<\/nav>/)[0], /beneficios\.somosinext\.com/);
+  assert.match(h.match(/<p class="foot__k">Clientes<\/p>[\s\S]*?<\/div>/)[0], /beneficios\.somosinext\.com/);
+});
+
 test("security.txt dice a quién avisar de una falla y no está vencido", () => {
   const t = leer(".well-known/security.txt");
   assert.match(t, /^Contact: https:\/\//m);
