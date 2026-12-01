@@ -345,6 +345,31 @@ test("la portada pide la dirección arriba y el menú habla por tipo de cliente"
   assert.match(manejo, /state\.step = 1;[^\n]*render\(\)/, "tiene que volver al paso del mapa antes de buscar");
 });
 
+test("la empresa se identifica con su razón social y un RUC válido", () => {
+  // ARCOTEL y la ley de datos piden decir quién presta el servicio. La marca es INEXT;
+  // la empresa detrás es Continentv Cia. Ltda.
+  const RAZON = "Continentv Cia. Ltda.", RUC = "1091708163001";
+  for (const p of ["index.html", "informacion-regulatoria.html", "prueba-de-velocidad.html"]) {
+    const h = leer(p);
+    assert.ok(h.includes(RAZON) && h.includes(RUC), `${p} no muestra la razón social y el RUC`);
+  }
+  const reg = leer("informacion-regulatoria.html");
+  assert.match(reg, /<dt>Razón social<\/dt><dd>Continentv Cia\. Ltda\.<\/dd>/);
+  assert.match(reg, /<dt>RUC<\/dt><dd>1091708163001<\/dd>/);
+  assert.match(reg, /<dt>Responsable del tratamiento<\/dt><dd>Continentv/);
+  assert.match(leer("prueba-de-velocidad.html"), /id="print-sheet"[\s\S]*?1091708163001/, "el comprobante imprimible tiene que nombrar al prestador");
+  const ld = JSON.parse(leer("index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld.legalName, RAZON);
+  assert.equal(ld.taxID, RUC);
+  // Dígito verificador del SRI para sociedades privadas (tercer dígito 9): coeficientes 4,3,2,7,6,5,4,3,2.
+  const d = RUC.split("").map(Number);
+  const suma = [4, 3, 2, 7, 6, 5, 4, 3, 2].reduce((t, c, i) => t + c * d[i], 0);
+  const verificador = (11 - (suma % 11)) % 11;
+  assert.equal(d[2], 9, "una compañía limitada es sociedad privada: tercer dígito 9");
+  assert.equal(verificador, d[9], "el RUC no pasa el dígito verificador: revisa que esté bien copiado");
+  assert.ok(RUC.endsWith("001"));
+});
+
 test("security.txt dice a quién avisar de una falla y no está vencido", () => {
   const t = leer(".well-known/security.txt");
   assert.match(t, /^Contact: https:\/\//m);
