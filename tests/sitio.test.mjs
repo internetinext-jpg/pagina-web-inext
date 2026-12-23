@@ -444,6 +444,17 @@ test("«Reportar una avería» abre un mensaje de avería, no de ventas", () => 
   assert.match(leer("index.html"), /<a class="zone zone--all" href="https:\/\/wa\.me\//);
 });
 
+test("ninguna página muestra notas internas ni promete lo que la red no hace", () => {
+  for (const p of PAGINAS) {
+    const visible = leer(p).replace(/<!--[\s\S]*?-->/g, "");
+    assert.ok(!/antes de publicar|por definir|tu asesor jurídico|Debe coincidir con/i.test(visible), `${p} muestra una nota interna`);
+    // La fibra al hogar sí se reparte (por eso existe el índice de compartición de la página regulatoria).
+    // El simulador mostraba ping y pérdida inventados según el plan: no dependen de los megas.
+    assert.ok(!/id="stat-(ping|perdida|subida)"/.test(visible), `${p} muestra cifras inventadas`);
+    assert.ok(!/cable dedicado|ni se reparte entre los vecinos/i.test(visible), `${p} afirma que la fibra no se comparte`);
+  }
+});
+
 test("security.txt dice a quién avisar de una falla y no está vencido", () => {
   const t = leer(".well-known/security.txt");
   assert.match(t, /^Contact: https:\/\//m);

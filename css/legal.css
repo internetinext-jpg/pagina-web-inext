@@ -21,6 +21,9 @@
 .legal__alert p{font-size:14.5px;color:var(--ink-2);line-height:1.65}
 .legal__alert b{color:var(--warn)}
 
+.legal__aviso{color:var(--ink-2);font-size:15px;line-height:1.7;max-width:76ch;margin-bottom:34px}
+.legal__aviso a,.legal__section > p a{color:var(--cy-lite);text-decoration:underline;text-underline-offset:3px}
+
 .legal__section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:88px}
 .legal__section:first-of-type{border-top:0}
 .legal__section > p{color:var(--ink-2);font-size:16px;line-height:1.7;margin-top:14px;max-width:76ch}
@@ -29,8 +32,8 @@
 .legal__section .btn{margin-top:20px}
 
 .pend{
-  font-family:var(--mono);font-size:.88em;color:var(--warn);
-  background:rgba(255,167,155,.1);border:1px dashed rgba(255,167,155,.42);
+  font-family:var(--body);font-size:.92em;color:var(--ink-2);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
   border-radius:6px;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 .legal__table .pend{white-space:nowrap}
