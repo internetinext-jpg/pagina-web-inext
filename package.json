@@ -4,7 +4,7 @@
   "description": "Sitio público de INEXT. HTML estático, sin paso de compilación.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/sitio.test.mjs",
+    "test": "node --test tests/sitio.test.mjs tests/navegador.test.mjs",
     "versionar": "node scripts/versionar.mjs",
     "servir": "node scripts/servir.mjs"
   },

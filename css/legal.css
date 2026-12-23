@@ -31,19 +31,20 @@
 .pend{
   font-family:var(--mono);font-size:.88em;color:var(--warn);
   background:rgba(255,167,155,.1);border:1px dashed rgba(255,167,155,.42);
-  border-radius:6px;padding:2px 8px;white-space:nowrap;
+  border-radius:6px;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
+.legal__table .pend{white-space:nowrap}
 
 .legal__data{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 32px;margin-top:22px}
 .legal__data > div{padding:12px 0;border-bottom:1px solid var(--line)}
-.legal__data dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.legal__data dt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .legal__data dd{margin:5px 0 0;font-size:15px;color:var(--ink)}
 .legal__data a{color:var(--cy-lite)}
 
 .legal__tablewrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:16px}
 .legal__table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
 .legal__table thead th{
-  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);font-weight:400;padding:14px 16px;border-bottom:1px solid var(--line);
   background:rgba(255,255,255,.03);
 }
@@ -52,8 +53,9 @@
 .legal__table tbody tr:last-child th,.legal__table tbody tr:last-child td{border-bottom:0}
 
 .legal__list{margin-top:20px;display:flex;flex-direction:column;gap:13px;max-width:78ch}
-.legal__list li{display:flex;gap:13px;color:var(--ink-2);font-size:15.5px;line-height:1.65}
-.legal__list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);margin-top:10px;flex:none}
+/* Sin flex: con flex, cada <b> dentro de la frase se volvía una columna aparte y no se podía leer. */
+.legal__list li{position:relative;padding-left:19px;color:var(--ink-2);font-size:15.5px;line-height:1.65}
+.legal__list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);position:absolute;left:0;top:10px}
 .legal__list--tight li{font-size:14.5px}
 
 .legal__links{margin-top:20px;display:flex;flex-direction:column;gap:11px}
@@ -61,7 +63,7 @@
 .legal__links a{color:var(--cy-lite);text-decoration:underline;text-underline-offset:4px}
 .legal__links a:hover{color:#a9e3f8}
 
-.legal__hint{font-size:13.5px;color:var(--ink-3);margin-top:16px;line-height:1.65;max-width:76ch}
+.legal__hint,.legal__section > .legal__hint{font-size:13.5px;color:var(--ink-3);margin-top:16px;line-height:1.65;max-width:76ch}
 
 .legal__cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:24px}
 .legal__card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px}

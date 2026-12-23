@@ -193,7 +193,7 @@ select.input option{background:#0d0f11;color:#fff}
   width:2px;height:16px;margin:-1px 0 0 -1px;background:linear-gradient(var(--cy),transparent);
 }
 .mapbox__hint{
-  position:absolute;left:10px;right:10px;bottom:10px;z-index:600;margin:0;text-align:center;
+  position:absolute;left:10px;right:10px;bottom:28px;z-index:600;margin:0;text-align:center;
   font-size:12.5px;color:var(--ink-2);background:rgba(0,0,0,.72);backdrop-filter:blur(6px);
   padding:7px 10px;border-radius:999px;pointer-events:none;
 }
@@ -205,10 +205,11 @@ select.input option{background:#0d0f11;color:#fff}
   backdrop-filter:blur(6px);
 }
 .mapbox .leaflet-control-zoom a:hover{background:rgba(33,181,234,.3);color:#fff}
-.mapbox .leaflet-control-attribution{
-  background:rgba(0,0,0,.7);color:var(--ink-3);font-size:9.5px;
+/* Tres clases a propósito: leaflet.css se carga después y con dos ganaba su fondo blanco (letra blanca sobre blanco). */
+.mapbox .leaflet-container .leaflet-control-attribution{
+  background:rgba(0,0,0,.8);color:var(--ink-2);font-size:12px;
 }
-.mapbox .leaflet-control-attribution a{color:var(--ink-2)}
+.mapbox .leaflet-container .leaflet-control-attribution a{color:#fff}
 
 .picked{
   display:flex;flex-direction:column;gap:5px;padding:16px 18px;border-radius:14px;
@@ -216,7 +217,7 @@ select.input option{background:#0d0f11;color:#fff}
 }
 .picked__k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
 .picked__v{font-size:15px;font-weight:600;line-height:1.4}
-.picked__c{font-size:11.5px;color:var(--ink-3)}
+.picked__c{font-size:12px;color:var(--ink-3)}
 .picked__cobertura{margin:6px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.45;background:rgba(255,255,255,.06);color:var(--ink-2)}
 .picked__cobertura[data-estado="si"]{background:rgba(76,198,140,.14);color:#bff0d4}
 .picked__cobertura[data-estado="cerca"]{background:rgba(33,181,234,.14);color:#cdeefb}
@@ -230,7 +231,7 @@ select.input option{background:#0d0f11;color:#fff}
 .linkbtn:hover{color:var(--ink)}
 
 /* ── planes ── */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:44px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:44px}
 .plan{padding:clamp(26px,3vw,36px);display:flex;flex-direction:column}
 .plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
 .plan__name{font-family:var(--head);font-weight:500;font-size:26px;letter-spacing:-.02em}
@@ -262,12 +263,12 @@ select.input option{background:#0d0f11;color:#fff}
 .gauge-read__unit{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
 .stat{padding:15px 17px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
-.stat__k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.stat__k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .stat--cy .stat__k{color:var(--cy)}
 .stat--sage .stat__k{color:var(--sage)}
 .stat__v{font-family:var(--head);font-weight:500;font-size:24px;margin-top:5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat__v small{font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:400}
-.range{width:100%;margin:26px 0 0;height:4px;accent-color:#21b5ea;cursor:pointer}
+.stat__v small{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-weight:400}
+.range{width:100%;margin:14px 0 0;height:28px;accent-color:#21b5ea;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .chip{
   padding:9px 16px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:12.5px;
@@ -285,7 +286,7 @@ min-height:44px;}
 .load__bar{display:flex;height:48px;border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
 .load__marker{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);transition:left .35s ease}
 .load__marker-label{position:absolute;top:100%;margin-top:10px;transform:translateX(-50%);white-space:nowrap;
-  font-family:var(--mono);font-size:11.5px;color:var(--ink-2);transition:left .35s ease}
+  font-family:var(--mono);font-size:12px;color:var(--ink-2);transition:left .35s ease}
 /* Cerca de los bordes, la etiqueta se apoya hacia adentro: centrada se salía de la tarjeta. */
 .load__marker-label.is-end{transform:translateX(-100%)}
 .load__marker-label.is-start{transform:none}
@@ -294,7 +295,7 @@ min-height:44px;}
 .activity-row:last-child{border-bottom:0}
 .activity-dot{width:8px;height:8px;border-radius:50%}
 .activity-label{font-size:15.5px;font-weight:600}
-.activity-detail{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.activity-detail{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:2px}
 .activity-subtotal{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
 .activity-controls{display:flex;align-items:center;gap:6px}
 .icon-btn{
@@ -304,7 +305,7 @@ min-height:44px;}
 }
 .icon-btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .activity-count{min-width:24px;text-align:center;font-family:var(--mono);font-size:15px}
-.foot-note{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:16px;line-height:1.6}
+.foot-note{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:16px;line-height:1.6}
 .foot-note a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 .foot-note a:hover{color:var(--cy-lite)}
 
@@ -341,7 +342,7 @@ min-height:44px;}
 .cn-label[data-canton="Otavalo"]{fill:#fff;font-size:19px}
 .map__legend{display:flex;gap:22px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .map__key{
-  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  font-family:var(--mono);font-size:12px;color:var(--ink-3);
   display:inline-flex;align-items:center;gap:8px;
 }
 .map__key::before{content:"";width:11px;height:11px;border-radius:3px;
@@ -400,15 +401,16 @@ min-height:44px;}
 .foot__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:44px}
 .foot__brand{display:flex;align-items:center;gap:10px}
 .foot__brand span{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:.07em}
-.foot__tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.2}
+/* Con .foot__brand delante: si no, heredaba los 20px del nombre y salía más grande que el logo. */
+.foot__brand .foot__tag{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.2}
 .foot__text{font-size:14.5px;color:var(--ink-2);margin-top:18px;max-width:38ch;line-height:1.65}
-.foot__k{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+.foot__k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
 .foot__list{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--ink-2)}
 /* Cada enlace del pie con alto de dedo (antes 24 px). */
 .foot__list > *{padding:8px 0}
 .foot__list a:hover{color:var(--ink)}
 .foot__legal{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);
-  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.7}
+  font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.7}
 
 /* ── burbuja de WhatsApp ── */
 .wa-float{
@@ -455,13 +457,19 @@ min-height:44px;}
   .check__card{padding:24px 20px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .faq-answer{padding-right:8px}
+  .plan__top{flex-wrap:wrap}
+  /* El total baja bajo los botones: en una sola fila aplastaba el nombre a una palabra por línea. */
+  .activity-row{grid-template-columns:8px minmax(0,1fr) auto;gap:4px 14px}
+  .activity-dot,.activity-row > div:nth-child(2){grid-row:1 / span 2}
+  .activity-subtotal{grid-column:3;grid-row:2;text-align:center}
+  .activity-controls{grid-column:3;grid-row:1}
   .wa-float{right:16px;bottom:16px}
 }
 
 /* ── ajustes de la revisión de diseño (dic. 2026) ── */
 button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
-.mapbox .leaflet-control-attribution{font-size:11px}
 /* La burbuja de WhatsApp tapaba el final de tarjetas y botones en el celular. */
 @media (max-width:760px){body{padding-bottom:88px}}
 /* 404: el brillo de la esquina se cortaba en seco donde termina la página. */
 main.hero::after{display:none}
+.faq-h{margin:0;font:inherit;letter-spacing:normal}

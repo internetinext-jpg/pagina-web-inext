@@ -1,7 +1,6 @@
 /* Menú de celular, compartido por las tres páginas. Usa los tokens de cada hoja
    (--line, --ink, --cy, --head, --mono), que existen tanto en site.css como en
-   speedtest.css. Aparece justo donde cada hoja esconde los enlaces del encabezado:
-   1080px por defecto, 720px en la prueba de velocidad (.nav--720). */
+   speedtest.css. Aparece justo donde cada hoja esconde los enlaces del encabezado: 1080px. */
 .nav__toggle{
   display:none;flex:none;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line-2);background:transparent;cursor:pointer;
@@ -36,19 +35,12 @@
 .menu-movil__cta .menu-movil__secundario{border:1px solid var(--line-2)}
 
 @media (max-width:1080px){
-  .nav:not(.nav--720) .nav__toggle{display:inline-flex}
+  .nav__toggle{display:inline-flex}
   /* Sin los enlaces del medio, nada empujaba los botones a la derecha */
-  .nav:not(.nav--720) .nav__actions{margin-left:auto}
+  .nav__actions{margin-left:auto}
 }
 @media (min-width:1081px){
-  .nav:not(.nav--720) .menu-movil{display:none!important}
-}
-@media (max-width:720px){
-  .nav--720 .nav__toggle{display:inline-flex}
-  .nav--720 .nav__links + .btn{margin-left:auto}
-}
-@media (min-width:721px){
-  .nav--720 .menu-movil{display:none!important}
+  .menu-movil{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   .nav__toggle-bar{transition:none}

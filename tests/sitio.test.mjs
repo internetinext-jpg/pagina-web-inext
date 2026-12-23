@@ -436,6 +436,14 @@ test("teclado y lectores de pantalla: el foco sigue al paso y cada control dice 
   }
 });
 
+test("«Reportar una avería» abre un mensaje de avería, no de ventas", () => {
+  const enlace = leer("index.html").match(/<a ([^>]*)>Reportar una avería<\/a>/)[1];
+  assert.match(decodeURIComponent(enlace), /reportar una avería en mi servicio/);
+  assert.ok(!/js-wa-/.test(enlace), "con esa clase, el script le vuelve a poner el mensaje de planes");
+  // Parecía un botón y era solo texto: tocarlo no hacía nada.
+  assert.match(leer("index.html"), /<a class="zone zone--all" href="https:\/\/wa\.me\//);
+});
+
 test("security.txt dice a quién avisar de una falla y no está vencido", () => {
   const t = leer(".well-known/security.txt");
   assert.match(t, /^Contact: https:\/\//m);
