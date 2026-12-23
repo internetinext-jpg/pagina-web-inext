@@ -332,7 +332,7 @@
       el.estadoTexto.textContent = libre < 0
         ? "Te faltan " + Number((-libre).toFixed(1)) + " Mbps"
         : "Te sobran " + Number(libre.toFixed(1)) + " Mbps";
-      el.estadoTexto.style.color = libre < 0 ? "#ffa79b" : "#b48cff";
+      el.estadoTexto.style.color = libre < 0 ? "#ffa79b" : "#7fd4f4";
 
       el.segmentsBar.innerHTML = "";
       ACTIVIDADES.filter((a) => (s.carga[a.id] || 0) > 0).forEach((a) => {
@@ -347,6 +347,8 @@
       const speedPct = (s.mbps / base * 100) + "%";
       el.marker.style.left = speedPct;
       el.markerLabel.style.left = speedPct;
+      el.markerLabel.classList.toggle("is-end", s.mbps / base > 0.85);
+      el.markerLabel.classList.toggle("is-start", s.mbps / base < 0.1);
 
       el.activitiesList.querySelectorAll(".activity-row").forEach((row) => {
         const id = row.dataset.id;

@@ -68,6 +68,9 @@
   .portada__inner{padding-top:44px;padding-bottom:56px}
   .busca{flex-direction:column;border-radius:20px}
   .busca .btn{width:100%}
+  /* Los tres datos en una fila: de a dos dejaban «Soporte en Otavalo» solo abajo. */
+  .portada__datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px}
+  .portada__datos b{font-size:15px}
   .caso__texto{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){

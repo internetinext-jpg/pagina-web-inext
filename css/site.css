@@ -52,8 +52,8 @@ ul{margin:0;padding:0;list-style:none}
 .kicker--cy::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);}
 
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.section{padding:clamp(56px,7vw,96px) 0}
-.section--tight{padding:clamp(48px,6vw,76px) 0}
+.section{padding:clamp(48px,6vw,80px) 0}
+.section--tight{padding:clamp(40px,5vw,64px) 0}
 .center{text-align:center}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);line-height:1.6}
 .h1{font-size:clamp(40px,6.6vw,82px);line-height:1.02}
@@ -232,7 +232,7 @@ select.input option{background:#0d0f11;color:#fff}
 /* ── planes ── */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:44px}
 .plan{padding:clamp(26px,3vw,36px);display:flex;flex-direction:column}
-.plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
 .plan__name{font-family:var(--head);font-weight:500;font-size:26px;letter-spacing:-.02em}
 .plan--cy .plan__name{color:var(--cy)}
 .plan--sage .plan__name{color:var(--sage)}
@@ -254,7 +254,7 @@ select.input option{background:#0d0f11;color:#fff}
 .kit{margin-top:18px;padding:28px clamp(24px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
 
 /* ── velocímetro / calculadora ── */
-.speed__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center;margin-top:52px}
+.speed__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:start;margin-top:52px}
 .gauge-box{position:relative;max-width:380px;margin:0 auto;width:100%}
 .gauge-box svg{width:100%;display:block;overflow:visible}
 .gauge-read{position:absolute;left:0;right:0;top:62%;text-align:center;pointer-events:none}
@@ -286,6 +286,9 @@ min-height:44px;}
 .load__marker{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);transition:left .35s ease}
 .load__marker-label{position:absolute;top:100%;margin-top:10px;transform:translateX(-50%);white-space:nowrap;
   font-family:var(--mono);font-size:11.5px;color:var(--ink-2);transition:left .35s ease}
+/* Cerca de los bordes, la etiqueta se apoya hacia adentro: centrada se salía de la tarjeta. */
+.load__marker-label.is-end{transform:translateX(-100%)}
+.load__marker-label.is-start{transform:none}
 .activity-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;gap:16px;align-items:center;
   padding:14px 0;border-bottom:1px solid var(--line)}
 .activity-row:last-child{border-bottom:0}
