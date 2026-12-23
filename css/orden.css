@@ -1,0 +1,89 @@
+/* Orden y altura de la portada (se carga después de site.css y portada.css):
+   menos aire entre secciones, pasos en fila en el celular y pie en dos columnas.
+   El interior de #velocidad no se toca desde aquí. */
+
+.section{padding:clamp(32px,4.2vw,56px) 0}
+.section--tight{padding:clamp(28px,3.6vw,48px) 0}
+.section:not(#velocidad) .h2{font-size:clamp(27px,3.5vw,42px)}
+.portada{min-height:min(78vh,700px)}
+.portada__inner{padding-top:clamp(56px,9vh,100px);padding-bottom:clamp(40px,6vh,72px)}
+.portada__datos{margin-top:clamp(28px,4vh,44px)}
+.check__card{margin-top:26px;padding:clamp(20px,2.6vw,32px)}
+.check__bar{margin:16px 0 20px}
+#form .stack > * + *{margin-top:16px}
+.mapbox__canvas{height:260px}
+
+/* ── planes, con la ilustración de cada uno como cabecera ── */
+.plans{margin-top:28px}
+.plan{padding:clamp(20px,2.4vw,28px)}
+.plan__arte{position:relative;display:flex;align-items:flex-end;height:120px;margin-bottom:14px;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,#1b1748 0%,#2d1c5c 45%,#0d5a7d 100%)}
+.plan--sage .plan__arte{background:linear-gradient(160deg,#071d29 0%,#0b3d52 50%,#203a2a 100%)}
+.plan__arte > div{position:absolute;inset:0;z-index:-1}
+.plan__arte svg{width:100%;height:100%;display:block}
+.plan__arte > div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,0) 80%)}
+.plan__lema{padding:14px 16px;max-width:14ch;font-family:var(--head);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.plan__price{margin-top:14px}
+.plan__list{margin:14px 0 20px;gap:6px}
+.plans__nota{text-align:center;margin-top:12px}
+.kit{margin-top:14px;padding:20px clamp(20px,2.6vw,28px)}
+
+/* ── pasos ── */
+.steps{margin-top:30px}
+
+/* ── sectores y mapa ── */
+#cobertura .speed__grid{margin-top:0}
+#cobertura .lead{margin-top:14px!important}
+.zones{margin-top:18px;gap:6px}
+.zone{padding:6px 12px}
+.zones + p{margin-top:20px!important}
+
+/* ── por qué fibra: una franja, no una pantalla ── */
+.fibra{min-height:0}
+.fibra__texto{padding:clamp(22px,3vw,36px);max-width:760px}
+.fibra__titulo{font-size:clamp(26px,3vw,38px);margin-top:8px}
+.fibra__detalle{margin-top:10px;max-width:64ch}
+
+/* ── preguntas ── */
+.faq{margin-top:24px}
+.faq-question{padding:17px 2px}
+.faq-answer{padding-bottom:18px;line-height:1.6}
+.faq-mas{margin-top:18px}
+@media (min-width:961px){
+  #faq .wrap{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start}
+  #faq .kicker{grid-column:1;grid-row:1;justify-self:start}
+  #faq .h2{grid-column:1;grid-row:2}
+  #faq .faq-mas{grid-column:1;grid-row:3}
+  #faq .faq{grid-column:2;grid-row:1 / span 3;margin-top:0}
+}
+
+/* ── cierre ── */
+.cierre__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cierre__enlaces{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
+.cierre__enlaces a{display:inline-flex;align-items:center;min-height:44px;color:var(--cy-lite);text-decoration:underline;text-underline-offset:3px}
+.final{padding:clamp(24px,3.2vw,40px)}
+.final__sub{margin-top:10px;color:var(--ink-2)}
+.final__btns{margin-top:14px}
+
+.foot{padding:40px 0 28px}
+.foot__legal{margin-top:28px;padding-top:18px}
+
+@media (max-width:960px){
+  .cierre__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .portada__inner{padding-top:32px;padding-bottom:36px}
+  .portada__datos{margin-top:24px}
+  .mapbox__canvas{height:230px}
+  .plan__arte{height:96px}
+  /* Los pasos en una fila que se desliza: asoma el siguiente para que se note. */
+  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;margin:22px -18px 0;padding:0 18px 12px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px}
+  .step{scroll-snap-align:start}
+  .foot__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .foot__grid > :nth-child(-n+2){grid-column:1 / -1}
+  .foot__text{margin-top:8px}
+  .foot__k{margin-bottom:6px}
+  .foot__list{font-size:14px;gap:0;overflow-wrap:anywhere}
+}
+.fibra__hilos{opacity:.5}
