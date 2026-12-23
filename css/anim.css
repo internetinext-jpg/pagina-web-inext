@@ -41,7 +41,7 @@
   .an-paso h3::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
     background:linear-gradient(90deg,var(--cy),var(--sage));transform:scaleX(0);transform-origin:left;
     transition:transform .6s cubic-bezier(.4,0,.2,1) var(--an-turno,0s)}
-  .an-paso .step__n{display:inline-block;opacity:.45;transition:opacity .4s ease var(--an-turno,0s),scale .4s ease var(--an-turno,0s);transform-origin:left}
+  .an-paso .step__n{display:inline-block;opacity:.75;transition:opacity .4s ease var(--an-turno,0s),scale .4s ease var(--an-turno,0s);transform-origin:left}
   .an-paso.an-encendido h3::before{transform:scaleX(1)}
   .an-paso.an-encendido .step__n{opacity:1;scale:1.15}
 

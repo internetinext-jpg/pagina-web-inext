@@ -248,7 +248,6 @@
     if (!raiz) return;
     const MARGEN = 1.3;   // 30 % sobre lo que se está usando
     const TOPE = 9;       // por actividad
-    const MAXIMO = 600;   // fondo del medidor
 
     // Las actividades están escritas en la página (se leen sin JavaScript); aquí solo se les da vida.
     const usos = [...raiz.querySelectorAll(".uso")].map((tarjeta) => ({
@@ -264,6 +263,7 @@
       sugerido: document.getElementById("consumo-sugerido"),
       frase: document.getElementById("consumo-frase"),
       arcoUso: document.getElementById("consumo-uso"),
+      cuentas: document.getElementById("consumo-cuentas"),
       arcoMargen: document.getElementById("consumo-margen"),
       wa: document.getElementById("consumo-wa"),
       reiniciar: document.getElementById("consumo-reiniciar"),
@@ -288,12 +288,6 @@
       cuadro = requestAnimationFrame(paso);
     }
 
-    // Raíz cuadrada: los consumos normales de una casa (20 a 150) se notan, y la escala no salta nunca.
-    function arco(camino, v) {
-      camino.style.strokeDashoffset = String(100 - 100 * Math.sqrt(Math.min(1, v / MAXIMO)));
-      camino.style.opacity = v > 0 ? "1" : "0";
-    }
-
     function render() {
       const total = usos.reduce((t, a) => t + a.n * a.need, 0);
       const sugerido = Math.ceil((total * MARGEN) / 10) * 10;
@@ -306,11 +300,15 @@
       });
 
       animarCifra(total);
-      arco(el.arcoUso, total);
-      arco(el.arcoMargen, sugerido);
-      el.sugerido.textContent = total ? "Te conviene: " + sugerido + " Mbps o más" : "Toca una actividad";
+      // La barra llena son 100 megas; si hace falta más, se ajusta a lo recomendado.
+      const fondo = Math.max(100, sugerido);
+      el.arcoUso.style.width = (100 * total / fondo) + "%";
+      el.arcoMargen.style.width = (100 * (sugerido - total) / fondo) + "%";
+      raiz.classList.toggle("is-vacio", !total);
+      el.sugerido.textContent = total ? "Te conviene un plan de " + sugerido + " megas o más" : "Toca + en lo que se usa en tu casa";
+      el.cuentas.textContent = total ? "Usan " + num(total) + " + reserva " + num(sugerido - total) + " = " + sugerido : "";
       el.frase.textContent = total
-        ? "Se están usando " + num(total) + "\u00a0Mbps. Te conviene contratar " + sugerido + "\u00a0megas (Mbps) o más."
+        ? "Se están usando " + num(total) + "\u00a0megas. Te conviene un plan de " + sugerido + "\u00a0megas o más."
         : inicial.frase;
 
       if (total) {
@@ -355,7 +353,7 @@
   /* ---------------- FAQ accordion ---------------- */
   (() => {
     const list = document.getElementById("faq-list");
-    let openIndex = 0;
+    let openIndex = -1;
 
     function render() {
       list.querySelectorAll(".faq-item").forEach((item, i) => {
@@ -374,5 +372,17 @@
     });
 
     render();
+  })();
+
+  /* El botón flotante de WhatsApp no tapa la calculadora ni el pie. */
+  (() => {
+    const boton = document.querySelector(".wa-float");
+    if (!boton || !window.IntersectionObserver) return;
+    const vistas = new Set();
+    const ojo = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target)));
+      boton.classList.toggle("is-oculto", vistas.size > 0);
+    }, { rootMargin: "0px 0px -20% 0px" });
+    document.querySelectorAll("#velocidad, .foot").forEach((z) => ojo.observe(z));
   })();
 })();

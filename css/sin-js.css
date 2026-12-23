@@ -1,0 +1,8 @@
+/* Solo se carga sin JavaScript: el botón del menú y el formulario no harían nada. */
+.nav__toggle,.check__card{display:none!important}
+@media (max-width:1080px){
+  .nav,.nav > *{height:auto;flex-wrap:wrap}
+  .nav__links{display:flex!important;flex-wrap:wrap;order:3;width:100%;margin:0;gap:6px 18px;padding-bottom:8px;position:static}
+}
+.sin-js{text-align:center;padding:0 18px 16px}
+.sin-js a{text-decoration:underline}

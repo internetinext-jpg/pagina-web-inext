@@ -92,7 +92,7 @@ test("ninguna página se sale de la pantalla y todo el encabezado se puede tocar
 test("en celular los textos no se aplastan ni se parten en columnas", { skip: saltar }, async () => {
   await abrir("/", 375);
   const altos = await evaluar(`[...document.querySelectorAll(".activity-label")].map((e) => e.getBoundingClientRect().height)`);
-  assert.equal(altos.length, 5);
+  assert.equal(altos.length, 6);
   assert.ok(Math.max(...altos) <= 60, `un nombre del simulador ocupa ${Math.max(...altos)}px: más de dos líneas`);
   await abrir("/informacion-regulatoria.html", 375);
   assert.ok(await evaluar(`[...document.querySelectorAll(".legal__list li")].every((e) => !getComputedStyle(e).display.includes("flex"))`),
@@ -124,8 +124,8 @@ test("la calculadora de consumo suma lo que se toca, lo manda por WhatsApp y se 
     return { lleno, chicos, afuera, vacio: leer() };
   })()`);
   // 25 + 2,5 = 27,5; con 30 % son 35,75 y se redondea a 40.
-  assert.match(r.lleno.frase, /27,5\sMbps.*40\smegas/);
-  assert.match(r.lleno.wa, /Pantallas en 4K: 1[\s\S]*Videollamadas de trabajo: 1[\s\S]*40 Mbps/);
+  assert.match(r.lleno.frase, /27,5\smegas.*40\smegas/);
+  assert.match(r.lleno.wa, /Videollamadas de trabajo: 1[\s\S]*TV en 4K \(la más nítida\): 1[\s\S]*40 Mbps/);
   assert.equal(r.chicos, 0, "hay botones de menos de 44 px");
   assert.equal(r.afuera, 0, "algo se sale de la pantalla de 320 px");
   assert.ok(!/Mbps/.test(r.vacio.wa), "al reiniciar, el mensaje vuelve al genérico");

@@ -76,10 +76,8 @@
   .portada__datos{margin-top:24px}
   .mapbox__canvas{height:230px}
   .plan__arte{height:96px}
-  /* Los pasos en una fila que se desliza: asoma el siguiente para que se note. */
-  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;margin:22px -18px 0;padding:0 18px 12px;
-    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px}
-  .step{scroll-snap-align:start}
+  .steps{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
+  .step{padding:14px 16px}
   .foot__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
   .foot__grid > :nth-child(-n+2){grid-column:1 / -1}
   .foot__text{margin-top:8px}
@@ -87,3 +85,5 @@
   .foot__list{font-size:14px;gap:0;overflow-wrap:anywhere}
 }
 .fibra__hilos{opacity:.5}
+#top{scroll-margin-top:90px}
+.plans__nota a{text-decoration:underline;text-underline-offset:3px}

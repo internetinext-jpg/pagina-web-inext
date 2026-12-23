@@ -27,7 +27,7 @@
 
   /* ---------------- Entradas al bajar ---------------- */
   const BLOQUES = "main section .kicker, main section .h2, main section .lead, .zones, .map, .fibra, .oficina, " +
-    ".plan, .kit, .caso, .step, .faq-item, .final, .foot__grid > div";
+    ".plan, .kit, .caso, .step, .faq-item, .final";
   // La calculadora, el formulario y la portada quedan fuera: se usan, no se presentan.
   const FUERA = "#velocidad, .check__card, .portada";
 

@@ -1,69 +1,61 @@
 /* Calculadora de consumo (#velocidad). Una sola herramienta: medidor, actividades y conclusión. */
-.consumo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto 1fr;
-  grid-template-areas:"usos medidor" "usos resultado";column-gap:clamp(20px,3vw,32px);margin-top:36px}
-.consumo__medidor,.consumo__resultado{background:var(--surface-2);border:1px solid var(--line);padding:24px}
-.consumo__medidor{grid-area:medidor;border-bottom:0;border-radius:24px 24px 0 0;text-align:center}
-.consumo__resultado{grid-area:resultado;border-top:0;border-radius:0 0 24px 24px}
-
-.consumo__arco{display:block;width:100%;max-width:240px;margin:0 auto;fill:none;stroke-width:14;stroke-linecap:round}
-.consumo__pista{stroke:rgba(255,255,255,.1)}
-.consumo__margen{stroke:rgba(180,140,255,.45)}
-.consumo__uso{stroke:var(--cy)}
-.consumo__margen,.consumo__uso{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;
-  transition:stroke-dashoffset .5s cubic-bezier(.16,1,.3,1),opacity .2s ease}
-.consumo__rotulo{font-size:14px;color:var(--ink-3);margin-top:10px}
+.consumo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;
+  grid-template-areas:"usos medidor" "usos resultado";gap:14px clamp(20px,3vw,32px);margin-top:30px;align-items:start}
+.consumo__medidor{grid-area:medidor;background:var(--surface-2);border:1px solid var(--line-2);border-radius:20px;padding:24px}
+.consumo__resultado{grid-area:resultado;padding:0 4px}
 .consumo__cifra{font-family:var(--head);font-weight:500;font-size:56px;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.consumo__cifra small{font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--ink-3);font-weight:400}
-.consumo__sugerido{font-size:15px;line-height:1.35;color:var(--sage);font-weight:600;margin-top:4px}
+.consumo__cifra small{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink-3);font-weight:400}
+.consumo__barra{display:flex;height:14px;margin:12px 0;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1)}
+.consumo__uso,.consumo__margen{width:0;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.consumo__uso{background:var(--cy)}
+.consumo__margen{background:repeating-linear-gradient(135deg,var(--sage) 0 5px,transparent 5px 9px)}
+.consumo__sugerido{font-family:var(--head);font-size:19px;line-height:1.3}
+.consumo__cuentas{font-size:14px;color:var(--ink-2);margin-top:4px}
 
-.consumo__usos{grid-area:usos;display:flex;flex-wrap:wrap;gap:12px;align-content:stretch}
-.uso{flex:1 1 180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
-  padding:18px 10px 14px;border-radius:20px;border:1px solid var(--line-2);background:var(--surface);--c:var(--cy);
+.consumo__usos{grid-area:usos;display:grid;gap:8px}
+.uso{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;
+  padding:8px 12px;min-height:64px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);--c:var(--cy);
   transition:border-color .2s ease,background-color .2s ease,transform .15s ease}
 .uso[data-id="juego"]{--c:#4cc6f0}
 .uso[data-id="hd"]{--c:#7fd4f4}
 .uso[data-id="clase"]{--c:#b48cff}
 .uso[data-id="video"]{--c:#d4bdff}
-.uso__icono{width:44px;height:44px;color:var(--c);flex:none}
-.uso .activity-label{font-family:var(--body);font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0}
-.uso__mbps{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
-.uso__cuenta{display:none;align-items:center;justify-content:center;gap:6px;padding-top:4px}
+.uso__icono{grid-row:1 / 3;width:32px;height:32px;color:var(--c)}
+.uso .activity-label{align-self:end;font-family:var(--body);font-size:15px;font-weight:700;line-height:1.25;letter-spacing:0}
+.uso__mbps{grid-column:2;align-self:start;font-size:14px;color:var(--ink-3)}
+.uso__cuenta{display:none;grid-column:3;grid-row:1 / 3;align-items:center;gap:2px}
 .uso__btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:transparent;
   color:var(--ink);font-family:var(--body);font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
 .uso__btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .uso__btn--mas{background:var(--c);border-color:var(--c);color:#04161d}
 .uso__btn--mas:hover{background:var(--c);filter:brightness(1.12)}
 .uso__btn[aria-disabled="true"]{opacity:.35;cursor:default}
-.uso__n{min-width:28px;font-family:var(--head);font-size:24px;font-variant-numeric:tabular-nums}
+.uso__n{min-width:26px;text-align:center;font-family:var(--head);font-size:22px;font-variant-numeric:tabular-nums}
 .consumo.is-js .uso{cursor:pointer;user-select:none}
-.consumo.is-js .uso:active{transform:scale(.98)}
+.consumo.is-js .uso:active{transform:scale(.99)}
 .consumo.is-js .uso__cuenta{display:flex}
 .uso.is-on{border-color:var(--c);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--c)}
 .uso.is-pulso .uso__icono{animation:uso-pulso .4s ease}
-@keyframes uso-pulso{40%{transform:scale(1.22)}}
+@keyframes uso-pulso{40%{transform:scale(1.25)}}
 
-.consumo__frase{font-family:var(--head);font-size:20px;line-height:1.35;text-wrap:balance}
-.consumo__nota{font-size:13.5px;color:var(--ink-3);margin-top:10px;line-height:1.55}
-.consumo__wa{margin-top:18px;white-space:normal;text-align:center;line-height:1.3;min-height:48px}
-.consumo__reiniciar{margin-top:10px;min-height:44px}
+.consumo__nota{font-size:14px;color:var(--ink-3);line-height:1.55}
+.consumo__wa{margin-top:16px;white-space:normal;text-align:center;line-height:1.3;min-height:48px}
+.consumo__reiniciar{margin-top:12px;min-height:44px}
+.consumo.is-vacio .consumo__wa,.consumo.is-vacio .consumo__reiniciar{display:none}
+.wa-float.is-oculto{visibility:hidden}
 
 /* Sin JavaScript no hay nada que contar: queda la lista de consumos y el botón. */
-.consumo:not(.is-js) .consumo__arco,.consumo:not(.is-js) .consumo__lectura,.consumo:not(.is-js) .consumo__reiniciar{display:none}
-.consumo:not(.is-js) .consumo__medidor{padding:0;height:24px}
+.consumo:not(.is-js) .consumo__lectura,.consumo:not(.is-js) .consumo__reiniciar{display:none}
+.consumo:not(.is-js) .consumo__wa{margin:0}
 
-/* En pantallas angostas el medidor va arriba, compacto, y se queda a la vista mientras se toca. */
+/* En pantallas angostas el resultado va arriba, compacto, y se queda a la vista mientras se toca. */
 @media (max-width:960px){
-  .consumo{display:flex;flex-direction:column;gap:14px;margin-top:28px}
-  .consumo__medidor{position:sticky;top:72px;z-index:5;display:flex;align-items:center;gap:14px;
-    padding:12px 14px;border:1px solid var(--line-2);border-radius:18px;text-align:left;box-shadow:0 14px 24px -14px #000}
-  .consumo__arco{width:36%;max-width:180px;margin:0;flex:none}
-  .consumo__lectura{min-width:0}
-  .consumo__rotulo{margin:0;font-size:13px}
-  .consumo__cifra{font-size:36px}
-  .consumo__sugerido{font-size:14px;margin:0}
-  .consumo__resultado{border-top:1px solid var(--line);border-radius:20px;padding:20px 16px}
-  .consumo__usos{gap:10px}
-  .uso{flex-basis:130px;padding:14px 6px 12px}
-  .uso__btn{scroll-margin-top:190px}
-  .consumo:not(.is-js) .consumo__medidor{display:none}
+  .consumo{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+  .consumo__medidor{position:sticky;top:72px;z-index:5;padding:12px 14px;box-shadow:0 14px 24px -14px #000}
+  .consumo__cifra{font-size:34px}
+  .consumo__barra{height:10px;margin:6px 0 8px}
+  .consumo__sugerido{font-size:16px}
+  .consumo__wa{margin-top:10px;min-height:44px}
+  .uso__btn{scroll-margin-top:270px}
 }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

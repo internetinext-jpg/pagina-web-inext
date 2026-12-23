@@ -97,10 +97,11 @@
 <link rel="stylesheet" href="css/fuentes.css?v=0d66eae7">
 <link rel="stylesheet" href="css/site.css?v=046fa8bb">
 <link rel="stylesheet" href="css/portada.css?v=337f43ef">
-<link rel="stylesheet" href="css/orden.css?v=e75a2c6b">
+<link rel="stylesheet" href="css/orden.css?v=d04c9744">
 <link rel="stylesheet" href="css/menu.css?v=0a0eefed">
-<link rel="stylesheet" href="css/consumo.css?v=18de70d3">
-<link rel="stylesheet" href="css/anim.css?v=b922e1c9">
+<link rel="stylesheet" href="css/consumo.css?v=f30c2d39">
+<noscript><link rel="stylesheet" href="css/sin-js.css"></noscript>
+<link rel="stylesheet" href="css/anim.css?v=1cdb242c">
 </head>
 <body>
 
@@ -194,6 +195,7 @@
   </section>
 
   <section class="section section--tight check" id="form" style="scroll-margin-top:88px">
+    <noscript><p class="sin-js">Para revisar tu dirección, <a href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20saber%20si%20llegan%20a%20mi%20direcci%C3%B3n." target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p></noscript>
     <div class="wrap center">
       <p class="kicker">Toma menos de un minuto</p>
       <h2 class="h2" style="margin-top:16px">¿La red ya llega a tu dirección?</h2>
@@ -386,13 +388,98 @@
 
       <p class="foot-note plans__nota">Te damos el precio y la velocidad exactos al revisar tu dirección.</p>
 
-      <div class="glow glow--plain kit">
-        <div>
-          <h3 class="h4">¿No sabes cuál te sirve?</h3>
-          <p style="color:var(--ink-2);font-size:15.5px;margin-top:10px;max-width:64ch;line-height:1.6">Cuéntanos cuántas personas se conectan y qué hacen: videollamadas, streaming, juegos, punto de venta. Con eso te decimos qué plan te alcanza de verdad, sin venderte de más.</p>
+      <p class="foot-note plans__nota">¿No sabes cuál te sirve? <a href="#velocidad">Calcúlalo aquí abajo</a> o <a class="js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">pregúntanos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="velocidad" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <p class="kicker">Calculadora de consumo</p>
+      <h2 class="h2" style="margin-top:16px">¿Cuántos megas necesitas de verdad?</h2>
+      <p class="lead" style="margin-top:18px;max-width:52ch">Toca lo que se está haciendo en tu casa ahora. Cada toque suma uno, y el total sube con lo que gasta.</p>
+
+      <div class="consumo" id="consumo">
+        <div class="consumo__medidor">
+          <div class="consumo__lectura" aria-hidden="true">
+            <p class="consumo__cifra"><span id="consumo-total">0</span> <small>megas en uso</small></p>
+            <div class="consumo__barra"><span class="consumo__uso" id="consumo-uso"></span><span class="consumo__margen" id="consumo-margen"></span></div>
+            <p class="consumo__sugerido" id="consumo-sugerido">Toca + en lo que se usa en tu casa</p>
+            <p class="consumo__cuentas" id="consumo-cuentas"></p>
+          </div>
+          <a class="btn btn--cy btn--block consumo__wa" id="consumo-wa" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20saber%20qu%C3%A9%20plan%20de%20internet%20me%20conviene." target="_blank" rel="noopener">Pedir mi plan por WhatsApp</a>
         </div>
-        <a class="btn btn--white js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>
+
+        <ul class="consumo__usos">
+          <li class="uso" data-id="cel" data-need="5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3.5"/><path d="M14.5 25h3"/></svg>
+            <h3 class="activity-label">Celulares (redes y videos)</h3>
+            <p class="uso__mbps">usa 5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="hd" data-need="6">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M13 11.5v9l8-4.500z"/></svg>
+            <h3 class="activity-label">TV o Netflix</h3>
+            <p class="uso__mbps">usa 6 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="clase" data-need="3.5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-6 14 6-14 6z"/><path d="M8 15.500v6c2 2.300 5 3.500 8 3.500s6-1.200 8-3.500v-6M30 12v8"/></svg>
+            <h3 class="activity-label">Clases en línea</h3>
+            <p class="uso__mbps">usa 3,5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="video" data-need="2.5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="M21 14l8-4v12l-8-4"/><circle cx="12" cy="14" r="2.500"/><path d="M8 21c.6-2 2-3 4-3s3.400 1 4 3"/></svg>
+            <h3 class="activity-label">Videollamadas de trabajo</h3>
+            <p class="uso__mbps">usa 2,5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="juego" data-need="15">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h12a7 7 0 0 1 6.9 5.8l1 6.2a3.6 3.6 0 0 1-6.2 3.1L20.5 21h-9l-3.2 3.1A3.6 3.6 0 0 1 2.1 21l1-6.2A7 7 0 0 1 10 9z"/><path d="M10 13v5M7.5 15.5h5M21 14h.01M24 17h.01"/></svg>
+            <h3 class="activity-label">Juegos en línea</h3>
+            <p class="uso__mbps">usa 15 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="k4" data-need="25">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="M10 28h8M14 23v5"/><path d="M27 2v8M23 6h8"/></svg>
+            <h3 class="activity-label">TV en 4K (la más nítida)</h3>
+            <p class="uso__mbps">usa 25 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+        </ul>
+
+        <div class="consumo__resultado">
+          <p class="consumo__frase sr-only" id="consumo-frase" aria-live="polite"></p>
+          <p class="consumo__nota">Sumamos un 30 % de reserva (actualizaciones, otros aparatos, WiFi que rinde menos) y redondeamos hacia arriba.</p>
+          <button type="button" class="btn btn--ghost btn--block consumo__reiniciar" id="consumo-reiniciar">Empezar de nuevo</button>
+        </div>
       </div>
+
+      <p class="foot-note">Los consumos son aproximados. Esta página no mide lo que gasta tu casa: solo suma lo que marcas. <a href="prueba-de-velocidad.html">Mide cuánto te llega hoy</a>.</p>
     </div>
   </section>
 
@@ -479,90 +566,6 @@
     </div>
   </section>
 
-  <section class="section" id="velocidad" style="scroll-margin-top:80px">
-    <div class="wrap">
-      <p class="kicker">Calculadora de consumo</p>
-      <h2 class="h2" style="margin-top:16px">¿Cuántos megas necesitas de verdad?</h2>
-      <p class="lead" style="margin-top:18px;max-width:52ch">Toca lo que se está haciendo en tu casa ahora. Cada toque suma uno, y el medidor sube con lo que consume.</p>
-
-      <div class="consumo" id="consumo">
-        <div class="consumo__medidor">
-          <svg class="consumo__arco" viewBox="0 0 200 112" aria-hidden="true" focusable="false">
-            <path class="consumo__pista" d="M14 100a86 86 0 0 1 172 0"/>
-            <path class="consumo__margen" id="consumo-margen" pathLength="100" d="M14 100a86 86 0 0 1 172 0"/>
-            <path class="consumo__uso" id="consumo-uso" pathLength="100" d="M14 100a86 86 0 0 1 172 0"/>
-          </svg>
-          <div class="consumo__lectura" aria-hidden="true">
-            <p class="consumo__rotulo">Se está usando</p>
-            <p class="consumo__cifra"><span id="consumo-total">0</span> <small>Mbps</small></p>
-            <p class="consumo__sugerido" id="consumo-sugerido">Toca una actividad</p>
-          </div>
-        </div>
-
-        <ul class="consumo__usos">
-          <li class="uso" data-id="k4" data-need="25">
-            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="M10 28h8M14 23v5"/><path d="M27 2v8M23 6h8"/></svg>
-            <h3 class="activity-label">Pantallas en 4K</h3>
-            <p class="uso__mbps">25 Mbps cada una</p>
-            <div class="uso__cuenta">
-              <button type="button" class="uso__btn" data-dec>−</button>
-              <span class="uso__n" data-count>0</span>
-              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
-            </div>
-          </li>
-          <li class="uso" data-id="juego" data-need="15">
-            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h12a7 7 0 0 1 6.9 5.8l1 6.2a3.6 3.6 0 0 1-6.2 3.1L20.5 21h-9l-3.2 3.1A3.6 3.6 0 0 1 2.1 21l1-6.2A7 7 0 0 1 10 9z"/><path d="M10 13v5M7.5 15.5h5M21 14h.01M24 17h.01"/></svg>
-            <h3 class="activity-label">Juegos en línea</h3>
-            <p class="uso__mbps">15 Mbps cada una</p>
-            <div class="uso__cuenta">
-              <button type="button" class="uso__btn" data-dec>−</button>
-              <span class="uso__n" data-count>0</span>
-              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
-            </div>
-          </li>
-          <li class="uso" data-id="hd" data-need="6">
-            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M13 11.5v9l8-4.500z"/></svg>
-            <h3 class="activity-label">Netflix o YouTube en HD</h3>
-            <p class="uso__mbps">6 Mbps cada una</p>
-            <div class="uso__cuenta">
-              <button type="button" class="uso__btn" data-dec>−</button>
-              <span class="uso__n" data-count>0</span>
-              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
-            </div>
-          </li>
-          <li class="uso" data-id="clase" data-need="3.5">
-            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-6 14 6-14 6z"/><path d="M8 15.500v6c2 2.300 5 3.500 8 3.500s6-1.200 8-3.500v-6M30 12v8"/></svg>
-            <h3 class="activity-label">Clases en línea con cámara</h3>
-            <p class="uso__mbps">3,5 Mbps cada una</p>
-            <div class="uso__cuenta">
-              <button type="button" class="uso__btn" data-dec>−</button>
-              <span class="uso__n" data-count>0</span>
-              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
-            </div>
-          </li>
-          <li class="uso" data-id="video" data-need="2.5">
-            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="M21 14l8-4v12l-8-4"/><circle cx="12" cy="14" r="2.500"/><path d="M8 21c.6-2 2-3 4-3s3.400 1 4 3"/></svg>
-            <h3 class="activity-label">Videollamadas de trabajo</h3>
-            <p class="uso__mbps">2,5 Mbps cada una</p>
-            <div class="uso__cuenta">
-              <button type="button" class="uso__btn" data-dec>−</button>
-              <span class="uso__n" data-count>0</span>
-              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
-            </div>
-          </li>
-        </ul>
-
-        <div class="consumo__resultado">
-          <p class="consumo__frase" id="consumo-frase" aria-live="polite">Cuenta cuántas cosas se hacen a la vez en tu casa y suma sus Mbps.</p>
-          <p class="consumo__nota">Al consumo le sumamos un 30 % de margen (celulares, actualizaciones, WiFi que rinde menos) y redondeamos hacia arriba.</p>
-          <a class="btn btn--cy btn--block consumo__wa" id="consumo-wa" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20saber%20qu%C3%A9%20plan%20de%20internet%20me%20conviene." target="_blank" rel="noopener">Pedir mi plan por WhatsApp</a>
-          <button type="button" class="btn btn--ghost btn--block consumo__reiniciar" id="consumo-reiniciar">Empezar de nuevo</button>
-        </div>
-      </div>
-
-      <p class="foot-note">Los consumos son aproximados. Esta página no mide lo que gasta tu casa: solo suma lo que marcas. <a href="prueba-de-velocidad.html">Mide cuánto te llega hoy</a>.</p>
-    </div>
-  </section>
 
   <!-- Cuando haya una foto real (una casa o negocio de Otavalo con el servicio andando), puede ir en lugar de la ilustración. -->
   <section class="section porque">
@@ -721,7 +724,7 @@
 
 <script src="js/menu.js?v=b3002bd9"></script>
 <script src="js/mapa.js?v=36320547"></script>
-<script src="js/site.js?v=ced6a3bc"></script>
-<script src="js/anim.js?v=97d6b47a"></script>
+<script src="js/site.js?v=a84e37f0"></script>
+<script src="js/anim.js?v=3da1346f"></script>
 </body>
 </html>
