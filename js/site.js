@@ -258,10 +258,6 @@
       gaugeArc: document.getElementById("gauge-arc"),
       gaugeNeedle: document.getElementById("gauge-needle"),
       shown: document.getElementById("mbps-shown"),
-      shown2: document.getElementById("mbps-shown-2"),
-      subida: document.getElementById("stat-subida"),
-      ping: document.getElementById("stat-ping"),
-      perdida: document.getElementById("stat-perdida"),
       range: document.getElementById("mbps-range"),
       presets: document.getElementById("mbps-presets"),
       veredicto: document.getElementById("veredicto"),
@@ -321,12 +317,8 @@
       const base = Math.max(s.mbps, total, 1);
 
       el.shown.textContent = shown;
-      el.shown2.textContent = shown;
       el.gaugeArc.style.strokeDashoffset = String(494.8 * (1 - Math.min(1, shown / 250)));
       el.gaugeNeedle.setAttribute("transform", "rotate(" + (135 + 270 * Math.min(1, shown / 250)).toFixed(1) + " 150 150)");
-      el.subida.textContent = Math.max(2, Math.round(shown * 0.11));
-      el.ping.textContent = shown <= 15 ? 120 : shown <= 60 ? 55 : 27;
-      el.perdida.textContent = shown <= 15 ? "3.4" : shown <= 60 ? "1.1" : "0.2";
 
       el.veredicto.textContent = veredicto(total, libre);
       el.estadoTexto.textContent = libre < 0

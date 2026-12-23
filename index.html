@@ -95,7 +95,7 @@
 <link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=0d66eae7">
-<link rel="stylesheet" href="css/site.css?v=d42b159c">
+<link rel="stylesheet" href="css/site.css?v=046fa8bb">
 <link rel="stylesheet" href="css/portada.css?v=f5c37f54">
 <link rel="stylesheet" href="css/menu.css?v=0a0eefed">
 </head>
@@ -239,7 +239,7 @@
     <div class="wrap center">
       <p class="kicker">Toma menos de un minuto</p>
       <h2 class="h2" style="margin-top:16px">¿La red ya llega a tu dirección?</h2>
-      <p class="lead" style="margin:16px auto 0;max-width:54ch">Nuestra red de fibra crece barrio por barrio. Déjanos tu sector y te confirmamos si ya llegamos, o cuándo llegamos.</p>
+      <p class="lead" style="margin:16px auto 0;max-width:54ch">Nuestra red de fibra crece barrio por barrio. Déjanos tu sector y te confirmamos si ya llegamos; y si no, te avisamos cuando lleguemos.</p>
     </div>
 
     <div class="wrap">
@@ -259,7 +259,7 @@
               <label for="inx-buscar">¿Dónde quieres el servicio?</label>
               <div class="searchrow">
                 <input class="input" id="inx-buscar" type="text" autocomplete="off"
-                       placeholder="Busca tu barrio o dirección">
+                       placeholder="Barrio o dirección">
                 <button class="btn btn--ghost btn--sm" id="inx-buscar-btn" type="button">Buscar</button>
               </div>
               <div class="searchresults" id="inx-resultados" hidden></div>
@@ -284,7 +284,7 @@
 
             <div class="field">
               <label for="inx-ref">Una referencia para encontrarte <span class="mono" style="text-transform:none;letter-spacing:0">(opcional)</span></label>
-              <input class="input" id="inx-ref" type="text" placeholder="Casa esquinera, portón verde, junto a la tienda…">
+              <input class="input" id="inx-ref" type="text" placeholder="Ej.: portón verde, junto a la tienda">
             </div>
 
             <p class="err" id="cw-err1" role="alert" tabindex="-1" hidden></p>
@@ -338,7 +338,7 @@
 
         <div id="cw-done" tabindex="-1" hidden>
           <h3 class="h3">Listo, <span id="cw-destino"></span>.</h3>
-          <p class="lead" style="margin-top:12px">Vamos a revisar si la red ya llega a tu dirección y te confirmamos por WhatsApp. Si todavía no llegamos a tu sector, te avisamos cuándo.</p>
+          <p class="lead" style="margin-top:12px">Vamos a revisar si la red ya llega a tu dirección y te confirmamos por WhatsApp. Si todavía no llegamos a tu sector, te avisamos cuando lleguemos.</p>
           <div class="check__result-box">
             <p class="foot-note" style="margin:0 0 12px">Esto es lo que nos contaste</p>
             <div class="summary" id="cw-summary"></div>
@@ -389,11 +389,12 @@
             </g>
             <g class="map__labels" aria-hidden="true">
         <text class="cn-label" x="349.1" y="454.0">Cotacachi</text>
-        <text class="cn-label" data-canton="Otavalo" x="525.4" y="529.0">Otavalo</text>
-        <text class="cn-label" x="679.4" y="440.6">Antonio Ante</text>
+        <text class="cn-label" data-canton="Otavalo" x="648" y="556">Otavalo</text>
+        <path d="M850 312 L672 452" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>
+        <text class="cn-label" x="884" y="295">Antonio Ante</text>
         <text class="cn-label" x="545" y="232">Urcuquí</text>
-        <text class="cn-label" x="712" y="196">Ibarra</text>
-        <text class="cn-label" x="902.8" y="485.4">Pimampiro</text>
+        <text class="cn-label" x="655" y="196">Ibarra</text>
+        <text class="cn-label" x="897" y="497">Pimampiro</text>
             </g>
           </svg>
           <figcaption class="map__legend">
@@ -567,25 +568,6 @@
             </div>
           </div>
 
-          <div class="stats">
-            <div class="stat stat--cy">
-              <div class="stat__k">Bajada</div>
-              <div class="stat__v"><span id="mbps-shown-2">100</span> <small>Mbps</small></div>
-            </div>
-            <div class="stat stat--sage">
-              <div class="stat__k">Subida</div>
-              <div class="stat__v"><span id="stat-subida">11</span> <small>Mbps</small></div>
-            </div>
-            <div class="stat">
-              <div class="stat__k">Ping</div>
-              <div class="stat__v"><span id="stat-ping">27</span> <small>ms</small></div>
-            </div>
-            <div class="stat">
-              <div class="stat__k">Pérdida</div>
-              <div class="stat__v"><span id="stat-perdida">0.2</span> <small>%</small></div>
-            </div>
-          </div>
-          <p class="foot-note" style="margin:10px 0 0">Subida, ping y pérdida son valores típicos de la fibra, no una medición. Para medir la tuya, usa la prueba de velocidad.</p>
 
           <input class="range" id="mbps-range" type="range" min="5" max="250" step="5" value="100" aria-label="Velocidad en Mbps">
           <div class="chips" id="mbps-presets">
@@ -620,7 +602,7 @@
           <h2 class="h2" style="margin-top:16px;max-width:18ch">Somos de aquí, y eso se nota cuando algo falla.</h2>
           <p class="lead" style="margin-top:18px;max-width:54ch">INEXT tiene oficina en Otavalo, en Abdón Calderón 7-10 y Av. 31 de Octubre. Cuando necesitas ayuda no hablas con un centro de llamadas en otro país: hablas con la misma gente que te instaló el servicio.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
-            <a class="btn btn--white js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">096 909 3580</a>
+            <a class="btn btn--white js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">WhatsApp 096 909 3580</a>
             <a class="btn btn--ghost" href="https://instagram.com/inext.internet" target="_blank" rel="noopener">@inext.internet</a>
           </div>
         </div>
@@ -638,14 +620,14 @@
 
   <section class="section" id="faq" style="scroll-margin-top:80px">
     <div class="wrap">
-      <p class="kicker">¿Falta la tuya? Escríbenos y te contestamos en minutos</p>
+      <p class="kicker">Ayuda</p>
       <h2 class="h2" style="margin-top:16px">Preguntas frecuentes.</h2>
       <!-- Las preguntas van escritas aquí, no solo en el JavaScript: así las lee Google y se ven aunque el script no cargue.
            js/site.js solo las vuelve acordeón (deja abierta la primera). -->
       <div class="faq" id="faq-list">
         <div class="faq-item">
           <h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r1"><span>¿Qué gano con fibra óptica frente a lo que tengo ahora?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
-          <p class="faq-answer" id="faq-r1">La fibra lleva la señal en luz por un cable dedicado hasta tu casa. No se degrada con la distancia como el cobre ni se reparte entre los vecinos como el internet por radio, y la latencia es más baja y más estable: eso es justo lo que se siente en videollamadas, clases y juegos en línea.</p>
+          <p class="faq-answer" id="faq-r1">La fibra lleva la señal como luz, por un hilo de vidrio que llega hasta tu casa. No la afectan la lluvia ni las interferencias, pierde mucha menos fuerza con la distancia que el cobre, y la latencia es más baja y más estable que por radio: eso es lo que se siente en videollamadas, clases y juegos en línea.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r2"><span>¿Tengo que firmar contrato de permanencia?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
@@ -665,13 +647,14 @@
         </div>
         <div class="faq-item">
           <h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r6"><span>¿Qué pasa si se va la luz?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
-          <p class="faq-answer" id="faq-r6">El router necesita energía, así que sin luz en tu casa no hay WiFi aunque la red esté bien. Si necesitas seguir conectado durante los cortes, un UPS pequeño para el router resuelve el problema y te ayudamos a elegirlo.</p>
+          <p class="faq-answer" id="faq-r6">El router necesita energía, así que sin luz en tu casa no hay WiFi aunque la red esté bien. Si necesitas seguir conectado durante los cortes, un UPS pequeño para el router y el equipo de fibra ayuda a mantener la conexión, y te orientamos para elegirlo.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r7"><span>¿Y si todavía no llegan a mi sector?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
           <p class="faq-answer" id="faq-r7">Déjanos tus datos igual. La red crece barrio por barrio y priorizamos las zonas donde ya hay gente esperando, así que registrarte sí ayuda a que lleguemos antes. Te avisamos apenas tengamos red ahí.</p>
         </div>
       </div>
+      <p class="faq-mas">¿Falta la tuya? <a class="js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
     </div>
   </section>
 
@@ -729,9 +712,7 @@
           <a href="https://beneficios.somosinext.com">Club de beneficios Somos+</a>
           <a href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20soy%20cliente%20y%20quiero%20reportar%20una%20aver%C3%ADa%20en%20mi%20servicio." target="_blank" rel="noopener">Reportar una avería</a>
         </div>
-      </div>
-      <div>
-        <p class="foot__k">Soluciones para empresas</p>
+        <p class="foot__k foot__k--sub">Soluciones para empresas</p>
         <div class="foot__list">
           <a href="https://somosinext.com" target="_blank" rel="noopener">Somi · agentes de IA para WhatsApp</a>
         </div>
@@ -758,6 +739,6 @@
 
 <script src="js/menu.js?v=b3002bd9"></script>
 <script src="js/mapa.js?v=36320547"></script>
-<script src="js/site.js?v=3dc97273"></script>
+<script src="js/site.js?v=b6db0ce5"></script>
 </body>
 </html>

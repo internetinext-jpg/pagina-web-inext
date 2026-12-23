@@ -295,7 +295,7 @@ min-height:44px;}
 .activity-row:last-child{border-bottom:0}
 .activity-dot{width:8px;height:8px;border-radius:50%}
 .activity-label{font-size:15.5px;font-weight:600}
-.activity-detail{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:2px}
+.activity-detail{font-family:var(--body);font-size:13px;color:var(--ink-3);margin-top:2px}
 .activity-subtotal{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
 .activity-controls{display:flex;align-items:center;gap:6px}
 .icon-btn{
@@ -305,7 +305,7 @@ min-height:44px;}
 }
 .icon-btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .activity-count{min-width:24px;text-align:center;font-family:var(--mono);font-size:15px}
-.foot-note{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:16px;line-height:1.6}
+.foot-note{font-family:var(--body);font-size:13.5px;color:var(--ink-3);margin-top:16px;line-height:1.6}
 .foot-note a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 .foot-note a:hover{color:var(--cy-lite)}
 
@@ -335,11 +335,15 @@ min-height:44px;}
 .cn[data-canton="Otavalo"]{fill:rgba(33,181,234,.4);stroke:var(--cy)}
 .map__svg .cn:hover{fill:rgba(33,181,234,.5);stroke:var(--cy)}
 .cn-label{
-  fill:rgba(255,255,255,.58);font-family:var(--mono);font-size:17px;
+  fill:rgba(255,255,255,.78);font-family:var(--body);font-weight:600;font-size:23px;
   text-anchor:middle;dominant-baseline:middle;pointer-events:none;
   paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:4px;stroke-linejoin:round;
 }
-.cn-label[data-canton="Otavalo"]{fill:#fff;font-size:19px}
+.cn-label[data-canton="Otavalo"]{fill:#fff;font-size:26px}
+@media (max-width:760px){
+  /* El mapa se achica a un tercio: la letra tiene que crecer para leerse. */
+  .cn-label{font-size:33px}.cn-label[data-canton="Otavalo"]{font-size:38px}
+}
 .map__legend{display:flex;gap:22px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .map__key{
   font-family:var(--mono);font-size:12px;color:var(--ink-3);
@@ -398,7 +402,8 @@ min-height:44px;}
 
 /* ── footer ── */
 .foot{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 40px}
-.foot__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:44px}
+.foot__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:40px 36px}
+.foot__k--sub{margin-top:26px}
 .foot__brand{display:flex;align-items:center;gap:10px}
 .foot__brand span{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:.07em}
 /* Con .foot__brand delante: si no, heredaba los 20px del nombre y salía más grande que el logo. */
@@ -410,7 +415,7 @@ min-height:44px;}
 .foot__list > *{padding:8px 0}
 .foot__list a:hover{color:var(--ink)}
 .foot__legal{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);
-  font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.7}
+  font-family:var(--body);font-size:13px;color:var(--ink-3);line-height:1.7}
 
 /* ── burbuja de WhatsApp ── */
 .wa-float{
@@ -473,3 +478,7 @@ button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
 /* 404: el brillo de la esquina se cortaba en seco donde termina la página. */
 main.hero::after{display:none}
 .faq-h{margin:0;font:inherit;letter-spacing:normal}
+.faq-mas{margin:28px 0 0;color:var(--ink-2)}
+.faq-mas a{color:var(--cy-lite);text-decoration:underline;text-underline-offset:3px}
+/* El texto del simulador acompaña al velocímetro en vez de dejar media columna vacía. */
+@media (min-width:961px){#velocidad .speed__grid > :first-child{position:sticky;top:110px}}

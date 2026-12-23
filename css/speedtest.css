@@ -58,7 +58,7 @@ img{display:block;max-width:100%}
 .nav__actions .btn{padding:11px 20px;font-size:14px;min-height:44px;white-space:nowrap}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
   font-family:var(--body);font-weight:600;font-size:15px;line-height:1;
   padding:14px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;
   transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
@@ -191,7 +191,10 @@ img{display:block;max-width:100%}
 .rcard__foot{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:4px}
 .rcard__foot b{color:var(--ink-2);font-weight:600}
 
-.lat{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px}
+/* Cinco tarjetas: tres arriba y dos abajo a todo el ancho, sin un hueco al final. */
+.lat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.lat > *{grid-column:span 2}
+.lat > :nth-child(n+4){grid-column:span 3}
 .lat__card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:3px}
 .lat__k{font-size:12.5px;color:var(--ink-3);letter-spacing:.01em}
 .lat__v{font-family:var(--head);font-weight:700;font-size:27px;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:5px}
@@ -334,7 +337,9 @@ main:focus{outline:none}
   .wrap{padding:32px 18px 0}
   .nav__inner{padding:11px 18px}
   .rcards{grid-template-columns:minmax(0,1fr)}
-  .lat{grid-template-columns:minmax(0,1fr)}
+  .lat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .lat > *,.lat > :nth-child(n+4){grid-column:auto}
+  .lat > :first-child{grid-column:1 / -1}
   .instrument{padding:24px 18px 26px}
   .panel{padding:22px 20px}
   .gauge__center{padding:0 44px}
