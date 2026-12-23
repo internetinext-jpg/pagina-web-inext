@@ -234,7 +234,7 @@
       line.setAttribute("x2", b.x.toFixed(1)); line.setAttribute("y2", b.y.toFixed(1));
       const label = document.createElementNS(ns, "text");
       label.setAttribute("x", t.x.toFixed(1)); label.setAttribute("y", t.y.toFixed(1));
-      label.textContent = stop >= 1000 ? stop / 1000 + "G" : String(stop);
+      label.textContent = stop >= 1000 ? stop / 1000 + " G" : String(stop);
       el.ticks.appendChild(line);
       el.ticks.appendChild(label);
     });

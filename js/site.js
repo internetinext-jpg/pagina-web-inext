@@ -12,8 +12,8 @@
     { id: "k4", label: "Pantallas en 4K", need: 25, color: "#21b5ea" },
     { id: "juego", label: "Jugando en línea", need: 15, color: "#4cc6f0" },
     { id: "hd", label: "Netflix o YouTube en HD", need: 6, color: "#7fd4f4" },
-    { id: "clase", label: "Clases en línea con cámara", need: 3.5, color: "#c2ddb4" },
-    { id: "video", label: "Videollamadas de trabajo", need: 2.5, color: "#dcecd3" },
+    { id: "clase", label: "Clases en línea con cámara", need: 3.5, color: "#b48cff" },
+    { id: "video", label: "Videollamadas de trabajo", need: 2.5, color: "#d4bdff" },
   ];
 
   const COBERTURA = {
@@ -332,7 +332,7 @@
       el.estadoTexto.textContent = libre < 0
         ? "Te faltan " + Number((-libre).toFixed(1)) + " Mbps"
         : "Te sobran " + Number(libre.toFixed(1)) + " Mbps";
-      el.estadoTexto.style.color = libre < 0 ? "#ffa79b" : "#c2ddb4";
+      el.estadoTexto.style.color = libre < 0 ? "#ffa79b" : "#7fd4f4";
 
       el.segmentsBar.innerHTML = "";
       ACTIVIDADES.filter((a) => (s.carga[a.id] || 0) > 0).forEach((a) => {
@@ -347,6 +347,8 @@
       const speedPct = (s.mbps / base * 100) + "%";
       el.marker.style.left = speedPct;
       el.markerLabel.style.left = speedPct;
+      el.markerLabel.classList.toggle("is-end", s.mbps / base > 0.85);
+      el.markerLabel.classList.toggle("is-start", s.mbps / base < 0.1);
 
       el.activitiesList.querySelectorAll(".activity-row").forEach((row) => {
         const id = row.dataset.id;

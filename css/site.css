@@ -3,13 +3,13 @@
   --surface:#070809;
   --surface-2:#0d0f11;
   --line:rgba(255,255,255,.11);
-  --line-2:rgba(255,255,255,.2);
+  --line-2:rgba(255,255,255,.35);   /* contorno de campos y botones: 3:1 sobre negro (antes .2 = 1,7:1, no se veían) */
   --ink:#fff;
   --ink-2:rgba(255,255,255,.70);
   --ink-3:rgba(255,255,255,.56);
   --cy:#21b5ea;
   --cy-lite:#7fd4f4;
-  --sage:#c2ddb4;
+  --sage:#b48cff;   /* el nombre quedó del diseño original: es el violeta del logo */
   --warn:#ffa79b;
   --head:"Archivo",system-ui,sans-serif;
   --body:"Karla",system-ui,sans-serif;
@@ -52,8 +52,8 @@ ul{margin:0;padding:0;list-style:none}
 .kicker--cy::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);}
 
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.section{padding:clamp(72px,10vw,132px) 0}
-.section--tight{padding:clamp(56px,7vw,92px) 0}
+.section{padding:clamp(48px,6vw,80px) 0}
+.section--tight{padding:clamp(40px,5vw,64px) 0}
 .center{text-align:center}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);line-height:1.6}
 .h1{font-size:clamp(40px,6.6vw,82px);line-height:1.02}
@@ -79,7 +79,7 @@ ul{margin:0;padding:0;list-style:none}
 .btn--cy:hover{background:#4cc6f0;border-color:#4cc6f0;transform:translateY(-2px);box-shadow:0 12px 40px -12px rgba(33,181,234,.7)}
 .btn--dark{background:#000;color:#fff;border-color:#000}
 .btn--dark:hover{background:#161a1c;border-color:#161a1c}
-.btn--sm{padding:11px 20px;font-size:14px}
+.btn--sm{padding:11px 20px;font-size:14px;min-height:44px}
 .btn--block{width:100%}
 .btn__wa{width:17px;height:17px;flex:none}
 
@@ -105,7 +105,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .hero::after{
   content:"";position:absolute;right:-180px;bottom:-260px;width:720px;height:720px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(194,221,180,.10),rgba(194,221,180,0) 70%);
+  background:radial-gradient(closest-side,rgba(180,140,255,.10),rgba(180,140,255,0) 70%);
 }
 .hero__inner{position:relative;max-width:var(--wrap);margin:0 auto;padding:0 24px;text-align:center}
 .hero h1{margin-top:22px}
@@ -128,7 +128,7 @@ ul{margin:0;padding:0;list-style:none}
   border:1px solid var(--line);
 }
 .glow--cy{border-color:rgba(33,181,234,.28)}
-.glow--sage{border-color:rgba(194,221,180,.24)}
+.glow--sage{border-color:rgba(180,140,255,.24)}
 
 /* ── verificador de cobertura ── */
 .check{position:relative}
@@ -194,7 +194,7 @@ select.input option{background:#0d0f11;color:#fff}
 }
 .mapbox__hint{
   position:absolute;left:10px;right:10px;bottom:10px;z-index:600;margin:0;text-align:center;
-  font-size:10.5px;color:var(--ink-2);background:rgba(0,0,0,.72);backdrop-filter:blur(6px);
+  font-size:12.5px;color:var(--ink-2);background:rgba(0,0,0,.72);backdrop-filter:blur(6px);
   padding:7px 10px;border-radius:999px;pointer-events:none;
 }
 /* Leaflet trae su propio chrome claro: se alinea al fondo negro. */
@@ -214,7 +214,7 @@ select.input option{background:#0d0f11;color:#fff}
   display:flex;flex-direction:column;gap:5px;padding:16px 18px;border-radius:14px;
   background:rgba(33,181,234,.09);border:1px solid rgba(33,181,234,.3);
 }
-.picked__k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+.picked__k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
 .picked__v{font-size:15px;font-weight:600;line-height:1.4}
 .picked__c{font-size:11.5px;color:var(--ink-3)}
 .picked__cobertura{margin:6px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.45;background:rgba(255,255,255,.06);color:var(--ink-2)}
@@ -232,11 +232,11 @@ select.input option{background:#0d0f11;color:#fff}
 /* ── planes ── */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:44px}
 .plan{padding:clamp(26px,3vw,36px);display:flex;flex-direction:column}
-.plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
 .plan__name{font-family:var(--head);font-weight:500;font-size:26px;letter-spacing:-.02em}
 .plan--cy .plan__name{color:var(--cy)}
 .plan--sage .plan__name{color:var(--sage)}
-.plan__badge{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+.plan__badge{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;
   padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;flex:none}
 .plan__price{display:flex;align-items:baseline;gap:8px;margin-top:26px;
   font-family:var(--head);font-weight:500;letter-spacing:-.035em;line-height:1}
@@ -254,7 +254,7 @@ select.input option{background:#0d0f11;color:#fff}
 .kit{margin-top:18px;padding:28px clamp(24px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
 
 /* ── velocímetro / calculadora ── */
-.speed__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center;margin-top:52px}
+.speed__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:start;margin-top:52px}
 .gauge-box{position:relative;max-width:380px;margin:0 auto;width:100%}
 .gauge-box svg{width:100%;display:block;overflow:visible}
 .gauge-read{position:absolute;left:0;right:0;top:62%;text-align:center;pointer-events:none}
@@ -273,7 +273,7 @@ select.input option{background:#0d0f11;color:#fff}
   padding:9px 16px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:12.5px;
   border:1px solid var(--line-2);background:transparent;color:var(--ink-2);
   transition:border-color .18s ease,background-color .18s ease,color .18s ease;
-}
+min-height:44px;}
 .chip:hover{border-color:rgba(255,255,255,.42);color:var(--ink)}
 .chip.is-on{border-color:var(--cy);background:rgba(33,181,234,.14);color:var(--ink)}
 .verdict{font-size:16px;color:var(--ink-2);margin-top:26px;max-width:44ch;line-height:1.6}
@@ -286,6 +286,9 @@ select.input option{background:#0d0f11;color:#fff}
 .load__marker{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);transition:left .35s ease}
 .load__marker-label{position:absolute;top:100%;margin-top:10px;transform:translateX(-50%);white-space:nowrap;
   font-family:var(--mono);font-size:11.5px;color:var(--ink-2);transition:left .35s ease}
+/* Cerca de los bordes, la etiqueta se apoya hacia adentro: centrada se salía de la tarjeta. */
+.load__marker-label.is-end{transform:translateX(-100%)}
+.load__marker-label.is-start{transform:none}
 .activity-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;gap:16px;align-items:center;
   padding:14px 0;border-bottom:1px solid var(--line)}
 .activity-row:last-child{border-bottom:0}
@@ -295,7 +298,7 @@ select.input option{background:#0d0f11;color:#fff}
 .activity-subtotal{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
 .activity-controls{display:flex;align-items:center;gap:6px}
 .icon-btn{
-  width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);
   font-size:16px;line-height:1;cursor:pointer;font-family:var(--body);
   transition:border-color .18s ease,background-color .18s ease;
 }
@@ -365,8 +368,8 @@ select.input option{background:#0d0f11;color:#fff}
 .oficina__dir{font-family:var(--head);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin-top:6px}
 .oficina__ciudad{color:var(--ink-2);font-size:15px;margin-bottom:10px}
 
-/* Precio pendiente: texto en vez de cifra */
-.plan__price--texto b{font-size:clamp(30px,3.4vw,40px)}
+/* Precio pendiente: texto chico y claro, no en el lugar de una cifra (parecía un precio a medio poner). */
+.plan__price--texto b{font-size:20px;letter-spacing:-.01em;color:var(--ink)!important}
 
 /* ── FAQ estilo referencia: filas con hairline ── */
 .faq{margin-top:44px;border-top:1px solid var(--line)}
@@ -397,10 +400,12 @@ select.input option{background:#0d0f11;color:#fff}
 .foot__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:44px}
 .foot__brand{display:flex;align-items:center;gap:10px}
 .foot__brand span{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:.07em}
-.foot__tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.2}
+.foot__tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.2}
 .foot__text{font-size:14.5px;color:var(--ink-2);margin-top:18px;max-width:38ch;line-height:1.65}
 .foot__k{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
-.foot__list{display:flex;flex-direction:column;gap:11px;font-size:15px;color:var(--ink-2)}
+.foot__list{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--ink-2)}
+/* Cada enlace del pie con alto de dedo (antes 24 px). */
+.foot__list > *{padding:8px 0}
 .foot__list a:hover{color:var(--ink)}
 .foot__legal{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);
   font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.7}
@@ -452,3 +457,11 @@ select.input option{background:#0d0f11;color:#fff}
   .faq-answer{padding-right:8px}
   .wa-float{right:16px;bottom:16px}
 }
+
+/* ── ajustes de la revisión de diseño (dic. 2026) ── */
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
+.mapbox .leaflet-control-attribution{font-size:11px}
+/* La burbuja de WhatsApp tapaba el final de tarjetas y botones en el celular. */
+@media (max-width:760px){body{padding-bottom:88px}}
+/* 404: el brillo de la esquina se cortaba en seco donde termina la página. */
+main.hero::after{display:none}

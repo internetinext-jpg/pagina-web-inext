@@ -69,5 +69,5 @@
 
 @media (max-width:760px){
   .legal__toc{gap:6px}
-  .legal__toc a{font-size:11px;padding:6px 11px}
+  .legal__toc a{font-size:12px;padding:10px 13px}
 }
