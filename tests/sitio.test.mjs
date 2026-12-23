@@ -474,3 +474,13 @@ test("cada css y js local lleva como versión la huella de su contenido", () => 
     }
   }
 });
+
+test("las animaciones nunca esconden contenido sin script y se apagan con «reducir movimiento»", () => {
+  const h = leer("index.html");
+  assert.match(h, /href="css\/anim\.css\?v=/);
+  assert.match(h, /<script src="js\/anim\.js\?v=/);
+  assert.ok(!/an-espera/.test(h), "el estado oculto lo pone solo el script: en el HTML dejaría la página en blanco si falla");
+  const css = leer("css/anim.css").replace(/\/\*[\s\S]*?\*\//g, "").trim();
+  assert.ok(css.startsWith("@media screen and (prefers-reduced-motion:no-preference){"), "todo el movimiento va dentro de la condición");
+  assert.match(leer("js/anim.js"), /if \(quieto\.matches\) return;/);
+});
