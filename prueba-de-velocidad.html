@@ -24,8 +24,8 @@
 <link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=0d66eae7">
-<link rel="stylesheet" href="css/speedtest.css?v=d143ce6d">
-<link rel="stylesheet" href="css/menu.css?v=bacf6779">
+<link rel="stylesheet" href="css/speedtest.css?v=da221007">
+<link rel="stylesheet" href="css/menu.css?v=1e63b47c">
 </head>
 <body>
 
@@ -37,11 +37,13 @@
       <img src="assets/inext-mark-cyan.png" alt="INEXT" width="30" height="30">
       <span>INEXT</span>
     </a>
-    <nav class="nav__links">
-      <a href="/#planes">Planes</a>
-      <a href="/#cobertura">Cobertura</a>
-      <a href="/#instalacion">Instalación</a>
-      <span class="nav__current" aria-current="page">Prueba de velocidad</span>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="/#planes">Hogar</a>
+      <a href="/#negocio">Negocios</a>
+      <a href="/#form">Cobertura</a>
+      <span class="nav__current" aria-current="page">Velocidad</span>
+      <a href="https://beneficios.somosinext.com">Beneficios</a>
+      <a href="/#faq">Ayuda</a>
     </nav>
     <a class="btn btn--cy js-wa" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">Hablemos</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
@@ -49,11 +51,13 @@
     </button>
   </div>
   <nav class="menu-movil" id="menu-movil" aria-label="Menú" hidden>
-    <a href="/">Inicio</a>
-    <a href="/#planes">Planes</a>
-    <a href="/#cobertura">Cobertura</a>
+    <a href="/#planes">Hogar</a>
+    <a href="/#negocio">Negocios</a>
+    <a href="/#form">Cobertura</a>
     <a href="/#instalacion">Instalación</a>
     <a href="prueba-de-velocidad.html" aria-current="page">Prueba de velocidad</a>
+    <a href="https://beneficios.somosinext.com">Club de beneficios</a>
+    <a href="/#faq">Preguntas frecuentes</a>
     <a href="informacion-regulatoria.html">Información regulatoria</a>
     <div class="menu-movil__cta">
       <a class="menu-movil__primario" href="/#form">Revisa si llegamos a tu dirección</a>
@@ -100,12 +104,12 @@
               <stop offset="0" stop-color="#1387b3"></stop>
               <stop offset=".45" stop-color="#21b5ea"></stop>
               <stop offset=".8" stop-color="#7fd4f4"></stop>
-              <stop offset="1" stop-color="#c2ddb4"></stop>
+              <stop offset="1" stop-color="#b48cff"></stop>
             </linearGradient>
             <linearGradient id="arcGradUp" x1="0" y1="1" x2="1" y2="0">
               <stop offset="0" stop-color="#5f8f4c"></stop>
               <stop offset=".5" stop-color="#9fca8b"></stop>
-              <stop offset="1" stop-color="#dcecd3"></stop>
+              <stop offset="1" stop-color="#d4bdff"></stop>
             </linearGradient>
             <filter id="tipGlow" x="-120%" y="-120%" width="340%" height="340%">
               <feGaussianBlur stdDeviation="6" result="b"></feGaussianBlur>
@@ -208,8 +212,8 @@
                 <stop offset="1" stop-color="#21b5ea" stop-opacity="0"></stop>
               </linearGradient>
               <linearGradient id="fillUl" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c2ddb4" stop-opacity=".34"></stop>
-                <stop offset="1" stop-color="#c2ddb4" stop-opacity="0"></stop>
+                <stop offset="0" stop-color="#b48cff" stop-opacity=".34"></stop>
+                <stop offset="1" stop-color="#b48cff" stop-opacity="0"></stop>
               </linearGradient>
             </defs>
             <g class="chart__grid">
@@ -243,7 +247,7 @@
   <section class="bottom">
     <div class="panel">
       <h2 class="h3">Detalle técnico</h2>
-      <div class="detail" id="detail"></div>
+      <div class="detail" id="detail"><p class="meaning">Aquí aparece cada dato de la medición cuando termine la prueba.</p></div>
     </div>
 
     <div class="panel panel--meaning">

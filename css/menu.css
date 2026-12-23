@@ -3,7 +3,7 @@
    speedtest.css. Aparece justo donde cada hoja esconde los enlaces del encabezado:
    1080px por defecto, 720px en la prueba de velocidad (.nav--720). */
 .nav__toggle{
-  display:none;flex:none;width:42px;height:42px;border-radius:50%;
+  display:none;flex:none;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line-2);background:transparent;cursor:pointer;
   align-items:center;justify-content:center;flex-direction:column;gap:5px;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
