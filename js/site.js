@@ -8,14 +8,6 @@
     local: "oficina o varios locales",
   };
 
-  const ACTIVIDADES = [
-    { id: "k4", label: "Pantallas en 4K", need: 25, color: "#21b5ea" },
-    { id: "juego", label: "Jugando en línea", need: 15, color: "#4cc6f0" },
-    { id: "hd", label: "Netflix o YouTube en HD", need: 6, color: "#7fd4f4" },
-    { id: "clase", label: "Clases en línea con cámara", need: 3.5, color: "#b48cff" },
-    { id: "video", label: "Videollamadas de trabajo", need: 2.5, color: "#d4bdff" },
-  ];
-
   const COBERTURA = {
     si: "Ya llega a la zona",
     cerca: "La red está cerca",
@@ -250,128 +242,118 @@
     render();
   })();
 
-  /* ---------------- Speed test / load calculator ---------------- */
+  /* ---------------- Calculadora de consumo ---------------- */
   (() => {
-    const state = { mbps: 100, carga: { k4: 1, juego: 1, hd: 2, clase: 1, video: 1 } };
+    const raiz = document.getElementById("consumo");
+    if (!raiz) return;
+    const MARGEN = 1.3;   // 30 % sobre lo que se está usando
+    const TOPE = 9;       // por actividad
+
+    // Las actividades están escritas en la página (se leen sin JavaScript); aquí solo se les da vida.
+    const usos = [...raiz.querySelectorAll(".uso")].map((tarjeta) => ({
+      tarjeta,
+      id: tarjeta.dataset.id,
+      need: Number(tarjeta.dataset.need),
+      label: tarjeta.querySelector(".activity-label").textContent,
+      n: 0,
+    }));
 
     const el = {
-      gaugeArc: document.getElementById("gauge-arc"),
-      gaugeNeedle: document.getElementById("gauge-needle"),
-      shown: document.getElementById("mbps-shown"),
-      range: document.getElementById("mbps-range"),
-      presets: document.getElementById("mbps-presets"),
-      veredicto: document.getElementById("veredicto"),
-      estadoTexto: document.getElementById("estado-texto"),
-      segmentsBar: document.getElementById("segments-bar"),
-      marker: document.getElementById("speed-marker"),
-      markerLabel: document.getElementById("speed-marker-label"),
-      activitiesList: document.getElementById("activities-list"),
+      total: document.getElementById("consumo-total"),
+      sugerido: document.getElementById("consumo-sugerido"),
+      frase: document.getElementById("consumo-frase"),
+      arcoUso: document.getElementById("consumo-uso"),
+      cuentas: document.getElementById("consumo-cuentas"),
+      arcoMargen: document.getElementById("consumo-margen"),
+      wa: document.getElementById("consumo-wa"),
+      reiniciar: document.getElementById("consumo-reiniciar"),
     };
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const num = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+    const inicial = { frase: el.frase.textContent, wa: el.wa.href };
+    let mostrado = 0;
+    let cuadro = 0;
 
-    // Build activity rows once.
-    ACTIVIDADES.forEach((a) => {
-      const row = document.createElement("div");
-      row.className = "activity-row";
-      row.innerHTML =
-        '<span class="activity-dot" style="background:' + a.color + '"></span>' +
-        '<div><div class="activity-label"></div><div class="activity-detail" data-detail></div></div>' +
-        '<span class="activity-subtotal" data-subtotal></span>' +
-        '<div class="activity-controls">' +
-        '<button type="button" class="icon-btn" data-dec aria-label="Quitar uno">−</button>' +
-        '<span class="activity-count" data-count></span>' +
-        '<button type="button" class="icon-btn" data-inc aria-label="Agregar uno">+</button>' +
-        "</div>";
-      row.querySelector(".activity-label").textContent = a.label;
-      // Diez botones iguales («Agregar uno») no le dicen nada a un lector de pantalla: cada uno nombra su actividad.
-      row.querySelector("[data-dec]").setAttribute("aria-label", "Quitar uno: " + a.label);
-      row.querySelector("[data-inc]").setAttribute("aria-label", "Agregar uno: " + a.label);
-      row.querySelector("[data-detail]").textContent = a.need + " Mbps cada una";
-      row.querySelector("[data-dec]").addEventListener("click", () => bump(a.id, -1));
-      row.querySelector("[data-inc]").addEventListener("click", () => bump(a.id, 1));
-      row.dataset.id = a.id;
-      el.activitiesList.appendChild(row);
-    });
-
-    function bump(id, d) {
-      state.carga[id] = Math.max(0, Math.min(9, (state.carga[id] || 0) + d));
-      render();
-    }
-
-    function totalCarga() {
-      return ACTIVIDADES.reduce((t, a) => t + (state.carga[a.id] || 0) * a.need, 0);
-    }
-
-    function veredicto(total, libre) {
-      const m = state.mbps;
-      if (libre < 0) return "Con esta velocidad no alcanza: alguien se va a quedar pegado. Sube el plan o quita actividades.";
-      if (libre < m * 0.2) return "Justo, justo. Funciona hoy, pero el día que alguien más se conecte vas a sentirlo.";
-      if (m <= 120) return "Le sobra espacio a lo que tienes puesto. Es un rango cómodo para una casa que no exige todo al mismo tiempo.";
-      return "Aquí ya nadie nota que hay otros conectados, y todavía te queda margen para lo que venga.";
+    function animarCifra(meta) {
+      cancelAnimationFrame(cuadro);
+      if (quieto.matches) { mostrado = meta; el.total.textContent = num(meta); return; }
+      const desde = mostrado;
+      const t0 = performance.now();
+      const paso = (t) => {
+        const p = Math.max(0, Math.min(1, (t - t0) / 450));
+        mostrado = desde + (meta - desde) * (1 - Math.pow(1 - p, 3));
+        el.total.textContent = num(p < 1 ? Math.round(mostrado) : meta);
+        if (p < 1) cuadro = requestAnimationFrame(paso);
+      };
+      cuadro = requestAnimationFrame(paso);
     }
 
     function render() {
-      const s = state;
-      const shown = s.mbps;
-      const total = totalCarga();
-      const libre = s.mbps - total;
-      const base = Math.max(s.mbps, total, 1);
+      const total = usos.reduce((t, a) => t + a.n * a.need, 0);
+      const sugerido = Math.ceil((total * MARGEN) / 10) * 10;
 
-      el.shown.textContent = shown;
-      el.gaugeArc.style.strokeDashoffset = String(494.8 * (1 - Math.min(1, shown / 250)));
-      el.gaugeNeedle.setAttribute("transform", "rotate(" + (135 + 270 * Math.min(1, shown / 250)).toFixed(1) + " 150 150)");
-
-      el.veredicto.textContent = veredicto(total, libre);
-      el.estadoTexto.textContent = libre < 0
-        ? "Te faltan " + Number((-libre).toFixed(1)) + " Mbps"
-        : "Te sobran " + Number(libre.toFixed(1)) + " Mbps";
-      el.estadoTexto.style.color = libre < 0 ? "#ffa79b" : "#7fd4f4";
-
-      el.segmentsBar.innerHTML = "";
-      ACTIVIDADES.filter((a) => (s.carga[a.id] || 0) > 0).forEach((a) => {
-        const seg = document.createElement("div");
-        seg.style.height = "100%";
-        seg.style.background = a.color;
-        seg.style.transition = "width .3s ease";
-        seg.style.width = ((s.carga[a.id] * a.need) / base * 100) + "%";
-        el.segmentsBar.appendChild(seg);
+      usos.forEach((a) => {
+        a.tarjeta.classList.toggle("is-on", a.n > 0);
+        a.tarjeta.querySelector("[data-count]").textContent = String(a.n);
+        a.tarjeta.querySelector("[data-dec]").setAttribute("aria-disabled", String(a.n === 0));
+        a.tarjeta.querySelector("[data-inc]").setAttribute("aria-disabled", String(a.n === TOPE));
       });
 
-      const speedPct = (s.mbps / base * 100) + "%";
-      el.marker.style.left = speedPct;
-      el.markerLabel.style.left = speedPct;
-      el.markerLabel.classList.toggle("is-end", s.mbps / base > 0.85);
-      el.markerLabel.classList.toggle("is-start", s.mbps / base < 0.1);
+      animarCifra(total);
+      // La barra llena son 100 megas; si hace falta más, se ajusta a lo recomendado.
+      const fondo = Math.max(100, sugerido);
+      el.arcoUso.style.width = (100 * total / fondo) + "%";
+      el.arcoMargen.style.width = (100 * (sugerido - total) / fondo) + "%";
+      raiz.classList.toggle("is-vacio", !total);
+      el.sugerido.textContent = total ? "Te conviene un plan de " + sugerido + " megas o más" : "Toca + en lo que se usa en tu casa";
+      el.cuentas.textContent = total ? "Usan " + num(total) + " + reserva " + num(sugerido - total) + " = " + sugerido : "";
+      el.frase.textContent = total
+        ? "Se están usando " + num(total) + "\u00a0megas. Te conviene un plan de " + sugerido + "\u00a0megas o más."
+        : inicial.frase;
 
-      el.activitiesList.querySelectorAll(".activity-row").forEach((row) => {
-        const id = row.dataset.id;
-        const a = ACTIVIDADES.find((x) => x.id === id);
-        const n = s.carga[id] || 0;
-        row.querySelector("[data-count]").textContent = String(n);
-        row.querySelector("[data-subtotal]").textContent = Number((n * a.need).toFixed(1)) + " Mbps";
-      });
-
-      el.range.value = String(s.mbps);
-      el.range.setAttribute("aria-valuetext", s.mbps + " Mbps");
-      el.presets.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.classList.toggle("is-on", Number(btn.dataset.preset) === s.mbps);
-      });
+      if (total) {
+        const lista = usos.filter((a) => a.n).map((a) => "- " + a.label + ": " + a.n).join("\n");
+        el.wa.href = waLink("Hola INEXT, usé la calculadora de su página. En mi casa, a la vez:\n" + lista +
+          "\nSuman " + num(total) + " Mbps; con margen me conviene un plan de " + sugerido + " Mbps o más. ¿Qué plan me recomiendan?");
+      } else {
+        el.wa.href = inicial.wa;
+      }
     }
 
-    el.range.addEventListener("input", (e) => {
-      state.mbps = Number(e.target.value);
+    function sumar(a, d) {
+      const n = Math.max(0, Math.min(TOPE, a.n + d));
+      if (n === a.n) return;
+      a.n = n;
+      a.tarjeta.classList.remove("is-pulso");
+      void a.tarjeta.offsetWidth;   // reinicia la animación si se toca seguido
+      a.tarjeta.classList.add("is-pulso");
+      render();
+    }
+
+    usos.forEach((a) => {
+      const menos = a.tarjeta.querySelector("[data-dec]");
+      const mas = a.tarjeta.querySelector("[data-inc]");
+      // Diez botones iguales no le dicen nada a un lector de pantalla: cada uno nombra su actividad.
+      menos.setAttribute("aria-label", "Quitar uno: " + a.label);
+      mas.setAttribute("aria-label", "Agregar uno: " + a.label);
+      menos.addEventListener("click", () => sumar(a, -1));
+      mas.addEventListener("click", () => sumar(a, 1));
+      // Con el dedo, toda la tarjeta suma; con teclado se usan los botones.
+      a.tarjeta.addEventListener("click", (e) => { if (!e.target.closest("button")) sumar(a, 1); });
+    });
+    el.reiniciar.addEventListener("click", () => {
+      usos.forEach((a) => { a.n = 0; a.tarjeta.classList.remove("is-pulso"); });
       render();
     });
-    el.presets.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => { state.mbps = Number(btn.dataset.preset); render(); });
-    });
 
+    raiz.classList.add("is-js");
     render();
   })();
 
   /* ---------------- FAQ accordion ---------------- */
   (() => {
     const list = document.getElementById("faq-list");
-    let openIndex = 0;
+    let openIndex = -1;
 
     function render() {
       list.querySelectorAll(".faq-item").forEach((item, i) => {
@@ -390,5 +372,17 @@
     });
 
     render();
+  })();
+
+  /* El botón flotante de WhatsApp no tapa la calculadora ni el pie. */
+  (() => {
+    const boton = document.querySelector(".wa-float");
+    if (!boton || !window.IntersectionObserver) return;
+    const vistas = new Set();
+    const ojo = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target)));
+      boton.classList.toggle("is-oculto", vistas.size > 0);
+    }, { rootMargin: "0px 0px -20% 0px" });
+    document.querySelectorAll("#velocidad, .foot").forEach((z) => ojo.observe(z));
   })();
 })();

@@ -1,0 +1,74 @@
+/* Animaciones de la portada. Solo mueven opacidad, posición (transform/translate/scale) y el trazo de los SVG.
+   Todo va dentro de «sin preferencia de movimiento reducido»: quien lo pidió no recibe nada de esto.
+   Los estados que ocultan (.an-espera) solo los pone js/anim.js: si el script falla, todo se ve igual. */
+@media screen and (prefers-reduced-motion:no-preference){
+
+  /* ── entrada de la portada (solo CSS, al cargar) ── */
+  @keyframes an-entra{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+  .portada__inner > *{animation:an-entra .7s cubic-bezier(.16,1,.3,1) backwards}
+  .portada__inner > :nth-child(2){animation-delay:.07s}
+  .portada__inner > :nth-child(3){animation-delay:.14s}
+  .portada__inner > :nth-child(4){animation-delay:.21s}
+  .portada__inner > :nth-child(5){animation-delay:.28s}
+  .portada__inner > :nth-child(n+6){animation-delay:.35s}
+
+  /* ── entradas al hacer scroll ── */
+  .an-espera{opacity:0;translate:0 22px}
+  .an-espera.an-entrando{opacity:1;translate:0 0;
+    transition:opacity .6s ease var(--an-demora,0s),translate .8s cubic-bezier(.16,1,.3,1) var(--an-demora,0s)}
+  .an-espera:focus-within{opacity:1;translate:0 0}
+
+  /* ── luz viajando por la fibra (capa aparte, para no repintar el dibujo de abajo) ── */
+  @keyframes an-viaja{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+  @keyframes an-titila{0%,100%{opacity:0}50%{opacity:.3}}
+  .an-capa{pointer-events:none;will-change:transform}
+  .an-capa .an-luz{animation:an-viaja 6s linear infinite paused}
+  .an-capa .an-halo{opacity:0;animation:an-titila 4s ease-in-out infinite paused}
+  .an-capa.an-viva .an-luz,.an-capa.an-viva .an-halo{animation-play-state:running}
+
+  /* ── encabezado al bajar ── */
+  .nav::before,.nav::after{content:"";position:absolute;left:0;right:0;pointer-events:none;opacity:0;transition:opacity .35s ease}
+  .nav::before{top:0;bottom:0;background:#000;z-index:-1}
+  .nav::after{bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(33,181,234,.8),rgba(180,140,255,.7),transparent)}
+  .nav.an-bajo::before{opacity:.7}
+  .nav.an-bajo::after{opacity:1}
+  .nav__brand img{transition:scale .35s ease}
+  .nav.an-bajo .nav__brand img{scale:.88}
+  .menu-movil:not([hidden]){animation:an-entra .3s ease backwards}
+
+  /* ── pasos de instalación: se encienden en orden ── */
+  .an-paso h3{position:relative}
+  .an-paso h3::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+    background:linear-gradient(90deg,var(--cy),var(--sage));transform:scaleX(0);transform-origin:left;
+    transition:transform .6s cubic-bezier(.4,0,.2,1) var(--an-turno,0s)}
+  .an-paso .step__n{display:inline-block;opacity:.75;transition:opacity .4s ease var(--an-turno,0s),scale .4s ease var(--an-turno,0s);transform-origin:left}
+  .an-paso.an-encendido h3::before{transform:scaleX(1)}
+  .an-paso.an-encendido .step__n{opacity:1;scale:1.15}
+
+  /* ── microinteracciones ── */
+  .btn:active,.chip:active,.pick:active,.icon-btn:active{scale:.96}
+  .link-arrow,.faq-question span:first-child{transition:translate .2s ease,color .18s ease}
+  .caso__ir span{display:inline-block;transition:translate .25s ease}
+  .plan{transition:translate .3s ease}
+  .plan::after{content:"";position:absolute;left:24px;right:24px;top:-1px;height:1px;opacity:0;transition:opacity .3s ease;
+    background:linear-gradient(90deg,transparent,var(--cy),transparent)}
+  .plan--sage::after{background:linear-gradient(90deg,transparent,var(--sage),transparent)}
+  .caso{transition:translate .3s ease}
+  .caso__fondo svg{transition:scale .9s cubic-bezier(.16,1,.3,1)}
+  .faq-item.is-open .faq-answer{animation:an-entra .35s ease backwards}
+  #cw-step2:not([hidden]),#cw-step3:not([hidden]),#cw-done:not([hidden]){animation:an-entra .35s ease backwards}
+
+  /* Dos anillos al llegar y nada más: avisa sin molestar. */
+  @keyframes an-anillo{from{opacity:.6;scale:1}to{opacity:0;scale:1.7}}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none;
+    animation:an-anillo 1.6s ease-out 2.5s 2}
+
+  @media (hover:hover){
+    .plan:hover,.caso:hover{translate:0 -4px}
+    .plan:hover::after{opacity:1}
+    .caso:hover .caso__fondo svg{scale:1.04}
+    .caso:hover .caso__ir span{translate:4px 0}
+    .link-arrow:hover{translate:3px 0}
+    .faq-question:hover span:first-child{translate:4px 0}
+  }
+}

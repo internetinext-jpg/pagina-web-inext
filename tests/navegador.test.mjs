@@ -92,7 +92,7 @@ test("ninguna página se sale de la pantalla y todo el encabezado se puede tocar
 test("en celular los textos no se aplastan ni se parten en columnas", { skip: saltar }, async () => {
   await abrir("/", 375);
   const altos = await evaluar(`[...document.querySelectorAll(".activity-label")].map((e) => e.getBoundingClientRect().height)`);
-  assert.equal(altos.length, 5);
+  assert.equal(altos.length, 6);
   assert.ok(Math.max(...altos) <= 60, `un nombre del simulador ocupa ${Math.max(...altos)}px: más de dos líneas`);
   await abrir("/informacion-regulatoria.html", 375);
   assert.ok(await evaluar(`[...document.querySelectorAll(".legal__list li")].every((e) => !getComputedStyle(e).display.includes("flex"))`),
@@ -108,4 +108,25 @@ test("ningún texto mide menos de 12 px (salvo la etiqueta del logo)", { skip: s
       .map((e) => "${ruta} " + (e.className || e.tagName) + " " + getComputedStyle(e).fontSize)`));
   }
   assert.deepEqual([...new Set(chicos)], []);
+});
+
+test("la calculadora de consumo suma lo que se toca, lo manda por WhatsApp y se reinicia", { skip: saltar }, async () => {
+  await abrir("/", 320);
+  const r = await evaluar(`(() => {
+    const q = (s) => document.querySelector(s);
+    const leer = () => ({ frase: q("#consumo-frase").textContent, wa: decodeURIComponent(q("#consumo-wa").href) });
+    q('.uso[data-id="k4"] [data-inc]').click();
+    q('.uso[data-id="video"]').click();
+    const lleno = leer();
+    const chicos = [...document.querySelectorAll("#velocidad button, #velocidad .btn")].filter((b) => Math.min(b.offsetWidth, b.offsetHeight) < 44).length;
+    const afuera = [...document.querySelectorAll("#velocidad *")].filter((e) => e.getBoundingClientRect().right > 320.5).length;
+    q("#consumo-reiniciar").click();
+    return { lleno, chicos, afuera, vacio: leer() };
+  })()`);
+  // 25 + 2,5 = 27,5; con 30 % son 35,75 y se redondea a 40.
+  assert.match(r.lleno.frase, /27,5\smegas.*40\smegas/);
+  assert.match(r.lleno.wa, /Videollamadas de trabajo: 1[\s\S]*TV en 4K \(la más nítida\): 1[\s\S]*40 Mbps/);
+  assert.equal(r.chicos, 0, "hay botones de menos de 44 px");
+  assert.equal(r.afuera, 0, "algo se sale de la pantalla de 320 px");
+  assert.ok(!/Mbps/.test(r.vacio.wa), "al reiniciar, el mensaje vuelve al genérico");
 });

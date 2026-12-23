@@ -96,8 +96,12 @@
 <link rel="preload" href="assets/fuentes/karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=0d66eae7">
 <link rel="stylesheet" href="css/site.css?v=046fa8bb">
-<link rel="stylesheet" href="css/portada.css?v=f5c37f54">
+<link rel="stylesheet" href="css/portada.css?v=337f43ef">
+<link rel="stylesheet" href="css/orden.css?v=d04c9744">
 <link rel="stylesheet" href="css/menu.css?v=0a0eefed">
+<link rel="stylesheet" href="css/consumo.css?v=f30c2d39">
+<noscript><link rel="stylesheet" href="css/sin-js.css"></noscript>
+<link rel="stylesheet" href="css/anim.css?v=1cdb242c">
 </head>
 <body>
 
@@ -190,52 +194,8 @@
     </div>
   </section>
 
-  <section class="casos" aria-label="Para tu casa o tu negocio">
-    <a class="caso caso--hogar" href="#planes">
-      <div class="caso__fondo" aria-hidden="true">
-        <svg viewBox="0 0 600 440" preserveAspectRatio="xMaxYMin slice" focusable="false">
-          <path fill="#100d29" d="M0 262 C150 232 300 216 600 200 L600 440 L0 440Z"/>
-          <path d="M0 178 C150 170 300 140 418 118" fill="none" stroke="#21b5ea" stroke-width="2"/>
-          <g transform="translate(120 -110) scale(.85)">
-            <path fill="#0b0920" d="M330 232 L430 160 L530 232Z"/>
-            <rect x="350" y="230" width="160" height="132" fill="#0b0920"/>
-            <rect x="370" y="258" width="40" height="34" rx="2" fill="#ffcf7a" fill-opacity=".9"/>
-            <rect x="450" y="258" width="40" height="34" rx="2" fill="#ffcf7a" fill-opacity=".9"/>
-            <rect x="415" y="310" width="30" height="52" rx="2" fill="#ffcf7a" fill-opacity=".5"/>
-          </g>
-        </svg>
-      </div>
-      <div class="caso__texto">
-        <p class="caso__k">Hogar</p>
-        <h2>Toda la casa conectada.</h2>
-        <p class="caso__d">Series, clases en línea y teletrabajo al mismo tiempo, sin que nadie se quede esperando.</p>
-        <span class="caso__ir">Ver el plan Hogar <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="caso caso--negocio" href="#negocio">
-      <div class="caso__fondo" aria-hidden="true">
-        <svg viewBox="0 0 600 440" preserveAspectRatio="xMaxYMin slice" focusable="false">
-          <rect y="204" width="600" height="236" fill="#04121a"/>
-          <path d="M0 150 C120 140 260 100 376 74" fill="none" stroke="#21b5ea" stroke-width="2"/>
-          <g transform="translate(120 -110) scale(.85)">
-            <rect x="300" y="200" width="240" height="170" fill="#05131b"/>
-            <rect x="330" y="168" width="180" height="20" rx="4" fill="#21b5ea" fill-opacity=".9"/>
-            <rect x="290" y="196" width="260" height="24" fill="#b48cff" fill-opacity=".85"/>
-            <rect x="320" y="234" width="130" height="92" rx="2" fill="#ffd99a" fill-opacity=".85"/>
-            <rect x="470" y="252" width="50" height="118" rx="2" fill="#ffd99a" fill-opacity=".5"/>
-          </g>
-        </svg>
-      </div>
-      <div class="caso__texto">
-        <p class="caso__k">Negocios</p>
-        <h2>Tu negocio no se detiene.</h2>
-        <p class="caso__d">Punto de venta, cámaras y facturación funcionando todo el día, con soporte prioritario.</p>
-        <span class="caso__ir">Ver el plan Negocio <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </section>
-
   <section class="section section--tight check" id="form" style="scroll-margin-top:88px">
+    <noscript><p class="sin-js">Para revisar tu dirección, <a href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20saber%20si%20llegan%20a%20mi%20direcci%C3%B3n." target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p></noscript>
     <div class="wrap center">
       <p class="kicker">Toma menos de un minuto</p>
       <h2 class="h2" style="margin-top:16px">¿La red ya llega a tu dirección?</h2>
@@ -355,6 +315,206 @@
 
   <!-- PLANES: precios y velocidades pendientes de confirmación del cliente.
        Cambiar plan__name, plan__price y plan__list con los datos reales. -->
+  <section class="section" id="planes" style="scroll-margin-top:80px">
+    <div class="wrap center">
+      <p class="kicker">Planes</p>
+      <h2 class="h2" style="margin-top:16px">Uno para la casa. Otro para el negocio.</h2>
+      <p class="lead" style="margin:16px auto 0;max-width:56ch">Mes a mes, sin contrato de permanencia, y con la misma gente respondiendo cuando algo falla.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="plans">
+        <article class="glow glow--cy plan plan--cy">
+          <div class="plan__arte">
+            <div aria-hidden="true">
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice" focusable="false">
+          <path fill="#100d29" d="M0 262 C150 232 300 216 600 200 L600 440 L0 440Z"/>
+          <path d="M0 178 C150 170 300 140 418 118" fill="none" stroke="#21b5ea" stroke-width="2"/>
+          <g transform="translate(120 -110) scale(.85)">
+            <path fill="#0b0920" d="M330 232 L430 160 L530 232Z"/>
+            <rect x="350" y="230" width="160" height="132" fill="#0b0920"/>
+            <rect x="370" y="258" width="40" height="34" rx="2" fill="#ffcf7a" fill-opacity=".9"/>
+            <rect x="450" y="258" width="40" height="34" rx="2" fill="#ffcf7a" fill-opacity=".9"/>
+            <rect x="415" y="310" width="30" height="52" rx="2" fill="#ffcf7a" fill-opacity=".5"/>
+          </g>
+        </svg>
+            </div>
+            <p class="plan__lema">Toda la casa conectada.</p>
+          </div>
+          <div class="plan__top">
+            <h3 class="plan__name">Hogar</h3>
+          </div>
+          <p class="plan__desc">Para la casa: series, streaming, clases en línea y teletrabajo al mismo tiempo, sin que nadie se quede esperando.</p>
+          <!-- Precio real pendiente: cambiar por <p class="plan__price"><b>$XX</b><span>/ mes</span></p> -->
+          <p class="plan__price plan__price--texto"><b>Precio según tu dirección</b></p>
+          <ul class="plan__list">
+            <li>Fibra óptica hasta el interior de tu casa</li>
+            <li>Router WiFi incluido en la instalación</li>
+          </ul>
+          <a class="btn btn--white btn--block" href="#form">Revisar mi dirección</a>
+        </article>
+
+        <article class="glow glow--sage plan plan--sage" id="negocio" style="scroll-margin-top:88px">
+          <div class="plan__arte">
+            <div aria-hidden="true">
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice" focusable="false">
+          <rect y="204" width="600" height="236" fill="#04121a"/>
+          <path d="M0 150 C120 140 260 100 376 74" fill="none" stroke="#21b5ea" stroke-width="2"/>
+          <g transform="translate(120 -110) scale(.85)">
+            <rect x="300" y="200" width="240" height="170" fill="#05131b"/>
+            <rect x="330" y="168" width="180" height="20" rx="4" fill="#21b5ea" fill-opacity=".9"/>
+            <rect x="290" y="196" width="260" height="24" fill="#b48cff" fill-opacity=".85"/>
+            <rect x="320" y="234" width="130" height="92" rx="2" fill="#ffd99a" fill-opacity=".85"/>
+            <rect x="470" y="252" width="50" height="118" rx="2" fill="#ffd99a" fill-opacity=".5"/>
+          </g>
+        </svg>
+            </div>
+            <p class="plan__lema">Tu negocio no se detiene.</p>
+          </div>
+          <div class="plan__top">
+            <h3 class="plan__name">Negocio</h3>
+            <span class="plan__badge">Locales y oficinas</span>
+          </div>
+          <p class="plan__desc">Internet para negocios en Otavalo: punto de venta, cámaras, facturación y varios equipos a la vez, funcionando todo el día.</p>
+          <!-- Precio real pendiente: cambiar por <p class="plan__price"><b>$XX</b><span>/ mes</span></p> -->
+          <p class="plan__price plan__price--texto"><b>Precio según tu dirección</b></p>
+          <ul class="plan__list">
+            <li>Pensado para varios equipos trabajando al mismo tiempo</li>
+            <li>Soporte prioritario cuando el negocio depende del internet</li>
+          </ul>
+          <a class="btn btn--white btn--block" href="#form">Cotizar para mi negocio</a>
+        </article>
+      </div>
+
+      <p class="foot-note plans__nota">Te damos el precio y la velocidad exactos al revisar tu dirección.</p>
+
+      <p class="foot-note plans__nota">¿No sabes cuál te sirve? <a href="#velocidad">Calcúlalo aquí abajo</a> o <a class="js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">pregúntanos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="velocidad" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <p class="kicker">Calculadora de consumo</p>
+      <h2 class="h2" style="margin-top:16px">¿Cuántos megas necesitas de verdad?</h2>
+      <p class="lead" style="margin-top:18px;max-width:52ch">Toca lo que se está haciendo en tu casa ahora. Cada toque suma uno, y el total sube con lo que gasta.</p>
+
+      <div class="consumo" id="consumo">
+        <div class="consumo__medidor">
+          <div class="consumo__lectura" aria-hidden="true">
+            <p class="consumo__cifra"><span id="consumo-total">0</span> <small>megas en uso</small></p>
+            <div class="consumo__barra"><span class="consumo__uso" id="consumo-uso"></span><span class="consumo__margen" id="consumo-margen"></span></div>
+            <p class="consumo__sugerido" id="consumo-sugerido">Toca + en lo que se usa en tu casa</p>
+            <p class="consumo__cuentas" id="consumo-cuentas"></p>
+          </div>
+          <a class="btn btn--cy btn--block consumo__wa" id="consumo-wa" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20saber%20qu%C3%A9%20plan%20de%20internet%20me%20conviene." target="_blank" rel="noopener">Pedir mi plan por WhatsApp</a>
+        </div>
+
+        <ul class="consumo__usos">
+          <li class="uso" data-id="cel" data-need="5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3.5"/><path d="M14.5 25h3"/></svg>
+            <h3 class="activity-label">Celulares (redes y videos)</h3>
+            <p class="uso__mbps">usa 5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="hd" data-need="6">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M13 11.5v9l8-4.500z"/></svg>
+            <h3 class="activity-label">TV o Netflix</h3>
+            <p class="uso__mbps">usa 6 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="clase" data-need="3.5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-6 14 6-14 6z"/><path d="M8 15.500v6c2 2.300 5 3.500 8 3.500s6-1.200 8-3.500v-6M30 12v8"/></svg>
+            <h3 class="activity-label">Clases en línea</h3>
+            <p class="uso__mbps">usa 3,5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="video" data-need="2.5">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="M21 14l8-4v12l-8-4"/><circle cx="12" cy="14" r="2.500"/><path d="M8 21c.6-2 2-3 4-3s3.400 1 4 3"/></svg>
+            <h3 class="activity-label">Videollamadas de trabajo</h3>
+            <p class="uso__mbps">usa 2,5 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="juego" data-need="15">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h12a7 7 0 0 1 6.9 5.8l1 6.2a3.6 3.6 0 0 1-6.2 3.1L20.5 21h-9l-3.2 3.1A3.6 3.6 0 0 1 2.1 21l1-6.2A7 7 0 0 1 10 9z"/><path d="M10 13v5M7.5 15.5h5M21 14h.01M24 17h.01"/></svg>
+            <h3 class="activity-label">Juegos en línea</h3>
+            <p class="uso__mbps">usa 15 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+          <li class="uso" data-id="k4" data-need="25">
+            <svg class="uso__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="M10 28h8M14 23v5"/><path d="M27 2v8M23 6h8"/></svg>
+            <h3 class="activity-label">TV en 4K (la más nítida)</h3>
+            <p class="uso__mbps">usa 25 megas</p>
+            <div class="uso__cuenta">
+              <button type="button" class="uso__btn" data-dec>−</button>
+              <span class="uso__n" data-count>0</span>
+              <button type="button" class="uso__btn uso__btn--mas" data-inc>+</button>
+            </div>
+          </li>
+        </ul>
+
+        <div class="consumo__resultado">
+          <p class="consumo__frase sr-only" id="consumo-frase" aria-live="polite"></p>
+          <p class="consumo__nota">Sumamos un 30 % de reserva (actualizaciones, otros aparatos, WiFi que rinde menos) y redondeamos hacia arriba.</p>
+          <button type="button" class="btn btn--ghost btn--block consumo__reiniciar" id="consumo-reiniciar">Empezar de nuevo</button>
+        </div>
+      </div>
+
+      <p class="foot-note">Los consumos son aproximados. Esta página no mide lo que gasta tu casa: solo suma lo que marcas. <a href="prueba-de-velocidad.html">Mide cuánto te llega hoy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="instalacion" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <p class="kicker">Instalación</p>
+      <h2 class="h2" style="margin-top:16px;max-width:22ch">Nosotros ponemos la fibra. Tú enciendes el WiFi.</h2>
+      <p class="lead" style="margin-top:18px;max-width:56ch">No necesitas saber nada técnico ni estar pendiente del proceso. Nosotros nos encargamos y te dejamos todo funcionando.</p>
+
+      <div class="steps" role="group" aria-label="Los cuatro pasos" tabindex="0">
+        <div class="step">
+          <span class="step__n">01</span>
+          <h3 class="h4">Revisamos tu dirección</h3>
+          <p>Con tu barrio y tu dirección confirmamos si la red ya llega hasta ahí, y te lo decimos claro.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">02</span>
+          <h3 class="h4">Agendamos contigo</h3>
+          <p>Coordinamos día y hora que te sirvan. Te confirmamos la fecha al momento, sin dejarte esperando.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">03</span>
+          <h3 class="h4">Instalamos y probamos</h3>
+          <p>Dejamos el cable ordenado, ubicamos el router donde mejor cubra y medimos la velocidad contigo presente.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">04</span>
+          <h3 class="h4">Nos quedamos contigo</h3>
+          <p>Cambio de plan, mudanza, dudas de la factura o WiFi que no llega a un cuarto: nos escribes y lo resolvemos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COBERTURA: confirmar con el cliente la lista real de sectores con red. -->
   <section class="section" id="cobertura" style="scroll-margin-top:80px">
     <div class="wrap">
       <div class="speed__grid two-col" style="align-items:center">
@@ -406,62 +566,10 @@
     </div>
   </section>
 
-  <section class="section" id="planes" style="scroll-margin-top:80px">
-    <div class="wrap center">
-      <p class="kicker">Planes</p>
-      <h2 class="h2" style="margin-top:16px">Uno para la casa. Otro para el negocio.</h2>
-      <p class="lead" style="margin:16px auto 0;max-width:56ch">Mes a mes, sin contrato de permanencia, y con la misma gente respondiendo cuando algo falla.</p>
-    </div>
 
+  <!-- Cuando haya una foto real (una casa o negocio de Otavalo con el servicio andando), puede ir en lugar de la ilustración. -->
+  <section class="section porque">
     <div class="wrap">
-      <div class="plans">
-        <article class="glow glow--cy plan plan--cy">
-          <div class="plan__top">
-            <h3 class="plan__name">Hogar</h3>
-          </div>
-          <p class="plan__desc">Para la casa: streaming, clases en línea, teletrabajo y toda la familia conectada.</p>
-          <!-- Precio real pendiente: cambiar por <p class="plan__price"><b>$XX</b><span>/ mes</span></p> -->
-          <p class="plan__price plan__price--texto"><b>Precio según tu dirección</b></p>
-          <p class="foot-note" style="margin-top:8px">Te damos el precio y la velocidad exactos al revisar tu dirección.</p>
-          <ul class="plan__list">
-            <li>Fibra óptica hasta el interior de tu casa</li>
-            <li>Router WiFi incluido en la instalación</li>
-          </ul>
-          <a class="btn btn--white btn--block" href="#form">Revisar mi dirección</a>
-        </article>
-
-        <article class="glow glow--sage plan plan--sage" id="negocio" style="scroll-margin-top:88px">
-          <div class="plan__top">
-            <h3 class="plan__name">Negocio</h3>
-            <span class="plan__badge">Locales y oficinas</span>
-          </div>
-          <p class="plan__desc">Internet para negocios en Otavalo: punto de venta, cámaras, facturación y varios equipos a la vez.</p>
-          <!-- Precio real pendiente: cambiar por <p class="plan__price"><b>$XX</b><span>/ mes</span></p> -->
-          <p class="plan__price plan__price--texto"><b>Precio según tu dirección</b></p>
-          <p class="foot-note" style="margin-top:8px">Te damos el precio y la velocidad exactos al revisar tu dirección.</p>
-          <ul class="plan__list">
-            <li>Pensado para varios equipos trabajando al mismo tiempo</li>
-            <li>Soporte prioritario cuando el negocio depende del internet</li>
-          </ul>
-          <a class="btn btn--white btn--block" href="#form">Cotizar para mi negocio</a>
-        </article>
-      </div>
-
-      <div class="glow glow--plain kit">
-        <div>
-          <h3 class="h4">¿No sabes cuál te sirve?</h3>
-          <p style="color:var(--ink-2);font-size:15.5px;margin-top:10px;max-width:64ch;line-height:1.6">Cuéntanos cuántas personas se conectan y qué hacen: videollamadas, streaming, juegos, punto de venta. Con eso te decimos qué plan te alcanza de verdad, sin venderte de más.</p>
-        </div>
-        <a class="btn btn--white js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COBERTURA: confirmar con el cliente la lista real de sectores con red. -->
-  <section class="section">
-    <div class="wrap">
-      <!-- Cuando haya una foto real (una casa o negocio de Otavalo con el servicio
-           andando), puede ir aquí en lugar de la ilustración. -->
       <div class="fibra rise">
         <svg class="fibra__hilos" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -481,138 +589,6 @@
           <p class="kicker">Por qué fibra</p>
           <p class="fibra__titulo">Tu internet viaja como luz.</p>
           <p class="fibra__detalle">Un hilo de vidrio más delgado que un cabello lleva la señal desde nuestra red hasta tu casa. No la afectan la lluvia ni las interferencias eléctricas, y llega igual de rápida aunque tu casa esté lejos de nuestra central.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="instalacion" style="scroll-margin-top:80px">
-    <div class="wrap">
-      <p class="kicker">Instalación</p>
-      <h2 class="h2" style="margin-top:16px;max-width:22ch">Nosotros ponemos la fibra. Tú enciendes el WiFi.</h2>
-      <p class="lead" style="margin-top:18px;max-width:56ch">No necesitas saber nada técnico ni estar pendiente del proceso. Nosotros nos encargamos y te dejamos todo funcionando.</p>
-
-      <div class="steps">
-        <div class="step">
-          <span class="step__n">01</span>
-          <h3 class="h4">Revisamos tu dirección</h3>
-          <p>Con tu barrio y tu dirección confirmamos si la red ya llega hasta ahí, y te lo decimos claro.</p>
-        </div>
-        <div class="step">
-          <span class="step__n">02</span>
-          <h3 class="h4">Agendamos contigo</h3>
-          <p>Coordinamos día y hora que te sirvan. Te confirmamos la fecha al momento, sin dejarte esperando.</p>
-        </div>
-        <div class="step">
-          <span class="step__n">03</span>
-          <h3 class="h4">Instalamos y probamos</h3>
-          <p>Dejamos el cable ordenado, ubicamos el router donde mejor cubra y medimos la velocidad contigo presente.</p>
-        </div>
-        <div class="step">
-          <span class="step__n">04</span>
-          <h3 class="h4">Nos quedamos contigo</h3>
-          <p>Cambio de plan, mudanza, dudas de la factura o WiFi que no llega a un cuarto: nos escribes y lo resolvemos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="velocidad" style="scroll-margin-top:80px">
-    <div class="wrap">
-      <div class="speed__grid two-col">
-        <div>
-          <p class="kicker">Calculadora de consumo</p>
-          <h2 class="h2" style="margin-top:16px">¿Cuántos megas necesitas de verdad?</h2>
-          <p class="lead" style="margin-top:18px;max-width:46ch">Mueve la barra y mira cuántas cosas aguanta al mismo tiempo, sin que nadie se quede pegado.</p>
-          <p class="verdict" id="veredicto"></p>
-          <p style="margin-top:26px"><a class="link-arrow" href="prueba-de-velocidad.html">Mide tu velocidad real ahora →</a></p>
-        </div>
-
-        <div>
-          <div class="gauge-box" aria-hidden="true">
-            <svg viewBox="0 0 300 268">
-              <defs>
-                <linearGradient id="inxgauge" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0" stop-color="#1387b3"></stop>
-                  <stop offset=".45" stop-color="#21b5ea"></stop>
-                  <stop offset=".78" stop-color="#7fd4f4"></stop>
-                  <stop offset="1" stop-color="#b48cff"></stop>
-                </linearGradient>
-              </defs>
-              <path d="M75.75 224.25 A105 105 0 1 1 224.25 224.25" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"></path>
-              <path id="gauge-arc" d="M75.75 224.25 A105 105 0 1 1 224.25 224.25" fill="none" stroke="url(#inxgauge)" stroke-width="14" stroke-linecap="round" stroke-dasharray="494.8" style="transition:stroke-dashoffset .35s ease;stroke-dashoffset:0"></path>
-              <g stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-linecap="round">
-                <line x1="66.5" y1="233.4" x2="59.4" y2="240.5"></line>
-                <line x1="33.5" y1="131.5" x2="23.6" y2="129.9"></line>
-                <line x1="96.4" y1="44.9" x2="91.8" y2="35.9"></line>
-                <line x1="203.6" y1="44.9" x2="208.2" y2="35.9"></line>
-                <line x1="266.5" y1="131.5" x2="276.4" y2="129.9"></line>
-                <line x1="233.4" y1="233.4" x2="240.5" y2="240.5"></line>
-              </g>
-              <g fill="rgba(255,255,255,.56)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
-                <text x="52" y="256">0</text>
-                <text x="14" y="126">50</text>
-                <text x="88" y="26">100</text>
-                <text x="212" y="26">150</text>
-                <text x="286" y="126">200</text>
-                <text x="248" y="256">250</text>
-              </g>
-              <g id="gauge-needle" transform="rotate(135 150 150)">
-                <line x1="150" y1="150" x2="236" y2="150" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></line>
-              </g>
-              <circle cx="150" cy="150" r="6" fill="#000" stroke="#fff" stroke-width="2"></circle>
-            </svg>
-            <div class="gauge-read">
-              <div class="gauge-read__value" id="mbps-shown">100</div>
-              <div class="gauge-read__unit">Mbps de bajada</div>
-            </div>
-          </div>
-
-
-          <input class="range" id="mbps-range" type="range" min="5" max="250" step="5" value="100" aria-label="Velocidad en Mbps">
-          <div class="chips" id="mbps-presets">
-            <button class="chip" type="button" data-preset="30">30 Mbps</button>
-            <button class="chip is-on" type="button" data-preset="100">100 Mbps</button>
-            <button class="chip" type="button" data-preset="200">200 Mbps</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="glow glow--plain" style="margin-top:52px;padding:clamp(24px,3vw,34px)">
-        <div class="load__head">
-          <p class="load__title">Una noche cualquiera en tu casa</p>
-          <p class="load__state" id="estado-texto" aria-live="polite"></p>
-        </div>
-        <div class="load__bar-wrap">
-          <div class="load__bar" id="segments-bar"></div>
-          <div class="load__marker" id="speed-marker" style="left:38%"></div>
-          <div class="load__marker-label" id="speed-marker-label" style="left:38%">tu velocidad</div>
-        </div>
-        <div id="activities-list"></div>
-        <p class="foot-note">Consumo aproximado por actividad. Sirve para comparar planes, no como garantía de velocidad.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="speed__grid two-col" style="align-items:center">
-        <div>
-          <p class="kicker">Otavalo, Imbabura</p>
-          <h2 class="h2" style="margin-top:16px;max-width:18ch">Somos de aquí, y eso se nota cuando algo falla.</h2>
-          <p class="lead" style="margin-top:18px;max-width:54ch">INEXT tiene oficina en Otavalo, en Abdón Calderón 7-10 y Av. 31 de Octubre. Cuando necesitas ayuda no hablas con un centro de llamadas en otro país: hablas con la misma gente que te instaló el servicio.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
-            <a class="btn btn--white js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">WhatsApp 096 909 3580</a>
-            <a class="btn btn--ghost" href="https://instagram.com/inext.internet" target="_blank" rel="noopener">@inext.internet</a>
-          </div>
-        </div>
-        <!-- Cuando haya una foto real del equipo o de la oficina, puede ir aquí. -->
-        <div class="oficina rise">
-          <svg class="oficina__pin" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-          <p class="kicker">Nuestra oficina</p>
-          <p class="oficina__dir">Abdón Calderón 7-10<br>y Av. 31 de Octubre</p>
-          <p class="oficina__ciudad">Otavalo, Imbabura</p>
-          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Abd%C3%B3n%20Calder%C3%B3n%207-10%20y%20Av.%2031%20de%20Octubre%2C%20Otavalo%2C%20Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
     </div>
@@ -658,15 +634,24 @@
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
+  <!-- Cierre: quiénes somos, dónde queda la oficina y la última llamada, en una sola sección. -->
+  <section class="section cierre">
+    <div class="wrap cierre__grid">
+      <div>
+        <p class="kicker">Otavalo, Imbabura</p>
+        <h2 class="h2" style="margin-top:12px;max-width:20ch">Somos de aquí, y eso se nota cuando algo falla.</h2>
+        <p class="lead" style="margin-top:14px;max-width:54ch">INEXT tiene oficina en Otavalo, en Abdón Calderón 7-10 y Av. 31 de Octubre. Cuando necesitas ayuda no hablas con un centro de llamadas en otro país: hablas con la misma gente que te instaló el servicio.</p>
+        <p class="cierre__enlaces">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Abd%C3%B3n%20Calder%C3%B3n%207-10%20y%20Av.%2031%20de%20Octubre%2C%20Otavalo%2C%20Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
+          <a href="https://instagram.com/inext.internet" target="_blank" rel="noopener">@inext.internet</a>
+        </p>
+      </div>
       <div class="glow glow--cy final">
-        <p class="kicker" style="justify-content:center">Un minuto de tu tiempo</p>
-        <h2 class="h2" style="margin:18px auto 0;max-width:20ch">Dinos dónde vives y te decimos si ya llegamos.</h2>
-        <p class="lead" style="margin:16px auto 0;max-width:46ch">Sin llamadas insistentes ni letra chica.</p>
+        <h3 class="h3">Dinos dónde vives y te decimos si ya llegamos.</h3>
+        <p class="final__sub">Sin llamadas insistentes ni letra chica.</p>
         <div class="final__btns">
           <a class="btn btn--white" href="#form">Revisar cobertura</a>
-          <a class="btn btn--ghost js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+          <a class="btn btn--ghost js-wa-generic" href="https://wa.me/593969093580?text=Hola%20INEXT%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20planes%20de%20internet." target="_blank" rel="noopener">WhatsApp 096 909 3580</a>
         </div>
       </div>
     </div>
@@ -739,6 +724,7 @@
 
 <script src="js/menu.js?v=b3002bd9"></script>
 <script src="js/mapa.js?v=36320547"></script>
-<script src="js/site.js?v=b6db0ce5"></script>
+<script src="js/site.js?v=a84e37f0"></script>
+<script src="js/anim.js?v=3da1346f"></script>
 </body>
 </html>
