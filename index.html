@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "INEXT Ultra Conexión",
+  "alternateName": "INEXT",
   "legalName": "Continentv Cia. Ltda.",
   "taxID": "1091708163001",
   "description": "Internet de fibra óptica para casas y negocios en Otavalo e Imbabura.",
@@ -39,14 +40,62 @@
     "addressRegion": "Imbabura",
     "addressCountry": "EC"
   },
-  "areaServed": ["Otavalo", "Cotacachi", "Antonio Ante", "Ibarra", "Pimampiro", "Urcuquí"],
-  "sameAs": ["https://instagram.com/inext.internet"]
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Otavalo"
+    },
+    {
+      "@type": "City",
+      "name": "Cotacachi"
+    },
+    {
+      "@type": "City",
+      "name": "Antonio Ante"
+    },
+    {
+      "@type": "City",
+      "name": "Ibarra"
+    },
+    {
+      "@type": "City",
+      "name": "Pimampiro"
+    },
+    {
+      "@type": "City",
+      "name": "Urcuquí"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Imbabura"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/inext.internet/"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+593969093580",
+    "contactType": "customer service",
+    "availableLanguage": "es",
+    "areaServed": "EC"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "INEXT",
+  "alternateName": "INEXT Ultra Conexión",
+  "url": "https://internet.somosinext.com/",
+  "inLanguage": "es-EC"
 }
 </script>
 <link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=0d66eae7">
-<link rel="stylesheet" href="css/site.css?v=a8086060">
+<link rel="stylesheet" href="css/site.css?v=1f43846a">
 <link rel="stylesheet" href="css/portada.css?v=1797df96">
 <link rel="stylesheet" href="css/menu.css?v=bacf6779">
 </head>
@@ -203,7 +252,7 @@
           <div class="check__bar"><div id="cw-progress" style="width:33.3333%"></div></div>
         </div>
 
-        <div id="cw-step1">
+        <div id="cw-step1" tabindex="-1">
           <div class="stack">
             <div class="field">
               <label for="inx-buscar">¿Dónde quieres el servicio?</label>
@@ -221,7 +270,7 @@
             </button>
 
             <div class="mapbox">
-              <div id="inx-mapa" class="mapbox__canvas"></div>
+              <div id="inx-mapa" class="mapbox__canvas" aria-label="Mapa: arrástralo, o usa las flechas del teclado, hasta que el pin quede sobre tu casa"></div>
               <p class="mapbox__hint mono">Arrastra el mapa para ajustar el pin sobre tu casa o local</p>
             </div>
 
@@ -237,12 +286,12 @@
               <input class="input" id="inx-ref" type="text" placeholder="Casa esquinera, portón verde, junto a la tienda…">
             </div>
 
-            <p class="err" id="cw-err1" role="alert" aria-live="polite" tabindex="-1" hidden></p>
+            <p class="err" id="cw-err1" role="alert" tabindex="-1" hidden></p>
             <button class="btn btn--cy btn--block" id="cw-next1" type="button">Continuar</button>
           </div>
         </div>
 
-        <div id="cw-step2" hidden>
+        <div id="cw-step2" tabindex="-1" hidden>
           <div class="stack">
             <div>
               <p class="foot-note" style="margin:0 0 12px">¿Dónde lo necesitas?</p>
@@ -261,7 +310,7 @@
                 <button class="pick" type="button" data-tamano="7+">7 o más</button>
               </div>
             </div>
-            <p class="err" id="cw-err2" role="alert" aria-live="polite" tabindex="-1" hidden></p>
+            <p class="err" id="cw-err2" role="alert" tabindex="-1" hidden></p>
             <div class="row-btns">
               <button class="btn btn--ghost" id="cw-back2" type="button">Atrás</button>
               <button class="btn btn--cy" id="cw-next2" type="button" style="flex:1">Continuar</button>
@@ -269,7 +318,7 @@
           </div>
         </div>
 
-        <div id="cw-step3" hidden>
+        <div id="cw-step3" tabindex="-1" hidden>
           <div class="stack">
             <div class="field">
               <label for="inx-nom">¿Cómo te llamas?</label>
@@ -277,7 +326,7 @@
             </div>
             <!-- Sin campo de teléfono: el mensaje sale del WhatsApp de la persona,
                  así que INEXT ya ve su número. Pedirlo de nuevo solo frenaba. -->
-            <p class="err" id="cw-err3" role="alert" aria-live="polite" tabindex="-1" hidden></p>
+            <p class="err" id="cw-err3" role="alert" tabindex="-1" hidden></p>
             <div class="row-btns">
               <button class="btn btn--ghost" id="cw-back3" type="button">Atrás</button>
               <button class="btn btn--cy" id="cw-next3" type="button" style="flex:1">Enviar</button>
@@ -286,7 +335,7 @@
           </div>
         </div>
 
-        <div id="cw-done" hidden>
+        <div id="cw-done" tabindex="-1" hidden>
           <h3 class="h3">Listo, <span id="cw-destino"></span>.</h3>
           <p class="lead" style="margin-top:12px">Vamos a revisar si la red ya llega a tu dirección y te confirmamos por WhatsApp. Si todavía no llegamos a tu sector, te avisamos cuándo.</p>
           <div class="check__result-box">
@@ -398,7 +447,7 @@
         </div>
 
         <div>
-          <div class="gauge-box">
+          <div class="gauge-box" aria-hidden="true">
             <svg viewBox="0 0 300 268">
               <defs>
                 <linearGradient id="inxgauge" x1="0" y1="1" x2="1" y2="0">
@@ -468,7 +517,7 @@
       <div class="glow glow--plain" style="margin-top:52px;padding:clamp(24px,3vw,34px)">
         <div class="load__head">
           <p class="load__title">Una noche cualquiera en tu casa</p>
-          <p class="load__state" id="estado-texto"></p>
+          <p class="load__state" id="estado-texto" aria-live="polite"></p>
         </div>
         <div class="load__bar-wrap">
           <div class="load__bar" id="segments-bar"></div>
@@ -591,7 +640,38 @@
     <div class="wrap">
       <p class="kicker">¿Falta la tuya? Escríbenos y te contestamos en minutos</p>
       <h2 class="h2" style="margin-top:16px">Preguntas frecuentes.</h2>
-      <div class="faq" id="faq-list"></div>
+      <!-- Las preguntas van escritas aquí, no solo en el JavaScript: así las lee Google y se ven aunque el script no cargue.
+           js/site.js solo las vuelve acordeón (deja abierta la primera). -->
+      <div class="faq" id="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r1"><span>¿Qué gano con fibra óptica frente a lo que tengo ahora?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r1">La fibra lleva la señal en luz por un cable dedicado hasta tu casa. No se degrada con la distancia como el cobre ni se reparte entre los vecinos como el internet por radio, y la latencia es más baja y más estable: eso es justo lo que se siente en videollamadas, clases y juegos en línea.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r2"><span>¿Tengo que firmar contrato de permanencia?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r2">No. El servicio es mes a mes. Si te mudas o ya no lo necesitas, nos avisas y listo, sin penalidades ni letra chica.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r3"><span>¿Cuánto se demora la instalación?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r3">Apenas confirmamos que la red llega a tu dirección coordinamos la visita contigo y te damos la fecha exacta en ese momento. No te dejamos esperando una llamada que nunca llega.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r4"><span>¿Sirve para teletrabajo, clases en línea y juegos?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r4">Sí, es justamente para lo que mejor rinde la fibra. La latencia baja y estable es lo que evita que se te congele la videollamada o que el juego te saque en el peor momento.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r5"><span>¿Lo puedo tener en mi negocio?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r5">Sí. Instalamos en casas, locales y oficinas. Cuéntanos cuántos equipos se conectan y qué necesitas que funcione siempre (punto de venta, cámaras, facturación) y te decimos qué plan te sirve.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r6"><span>¿Qué pasa si se va la luz?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r6">El router necesita energía, así que sin luz en tu casa no hay WiFi aunque la red esté bien. Si necesitas seguir conectado durante los cortes, un UPS pequeño para el router resuelve el problema y te ayudamos a elegirlo.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-r7"><span>¿Y si todavía no llegan a mi sector?</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <p class="faq-answer" id="faq-r7">Déjanos tus datos igual. La red crece barrio por barrio y priorizamos las zonas donde ya hay gente esperando, así que registrarte sí ayuda a que lleguemos antes. Te avisamos apenas tengamos red ahí.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -677,6 +757,6 @@
 
 <script src="js/menu.js?v=b3002bd9"></script>
 <script src="js/mapa.js?v=36320547"></script>
-<script src="js/site.js?v=30e6781b"></script>
+<script src="js/site.js?v=a117f8cc"></script>
 </body>
 </html>

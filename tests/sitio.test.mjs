@@ -379,6 +379,63 @@ test("los clientes llegan al club de beneficios desde el menú y el pie", () => 
   assert.match(h.match(/<p class="foot__k">Clientes<\/p>[\s\S]*?<\/div>/)[0], /beneficios\.somosinext\.com/);
 });
 
+test("«Atrás» del navegador vuelve al paso anterior del formulario, sin datos en la dirección", () => {
+  // En el celular, «Atrás» sacaba a la persona de la página con el formulario a medio llenar.
+  const js = leer("js/site.js").replace(/\r\n/g, "\n");
+  const avanzar = js.match(/function goNext\(errEl\) \{[\s\S]*?\n    \}/)[0];
+  assert.match(avanzar, /history\.pushState\(\{ inxPaso: state\.step \}, ""\)/, "cada paso tiene que dejar una entrada en el historial");
+  assert.ok(!/pushState\([^)]*,\s*""\s*,/.test(js), "pushState no debe cambiar la dirección: ningún dato de la persona va en la URL");
+  assert.match(js, /addEventListener\("popstate"/, "falta volver de paso con «Atrás»");
+  assert.match(js, /addEventListener\("hashchange", marcarEntrada\)/, "los enlaces internos tienen que recordar el paso en que estaba");
+  assert.match(js, /getElementById\("cw-back2"\)\.addEventListener\("click", \(\) => volverA\(1\)\)/);
+});
+
+test("lo básico de SEO local: títulos con «internet», descripciones que no se cortan, una sola dirección de portada", () => {
+  for (const p of INDEXABLES) {
+    const h = leer(p);
+    const titulo = h.match(/<title>([^<]+)<\/title>/)[1];
+    assert.match(titulo, /internet/i, `${p}: el título no dice «internet», que es lo que la gente busca`);
+    const desc = h.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(desc.length <= 160, `${p}: la descripción tiene ${desc.length} letras y Google la corta pasando las ~160`);
+    assert.ok(!/href="index\.html/.test(h), `${p}: enlaza a index.html; la portada es «/» (dos direcciones reparten la fuerza en Google)`);
+    assert.match(h, /<html lang="es-EC">/);
+  }
+  const mapa = leer("sitemap.xml");
+  assert.equal((mapa.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, INDEXABLES.length, "cada página del sitemap lleva su fecha");
+  assert.ok(!/<priority>/.test(mapa), "Google ignora priority");
+  const bloques = [...leer("index.html").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const negocio = bloques.find((b) => b["@type"] === "LocalBusiness");
+  assert.equal(negocio.alternateName, "INEXT");
+  assert.equal(negocio.contactPoint.telephone, "+593969093580");
+  assert.ok(negocio.areaServed.every((a) => a["@type"] && a.name), "las zonas van como lugares, no como texto suelto");
+  // Vive bajo somosinext.com (otro producto): el nombre del sitio se declara para que Google no muestre otro.
+  assert.ok(bloques.some((b) => b["@type"] === "WebSite" && b.name === "INEXT" && b.url === `${DOMINIO}/`));
+});
+
+test("las preguntas frecuentes están escritas en la página, no solo en el JavaScript", () => {
+  // Google y quien navega sin JavaScript veían una sección vacía.
+  const h = leer("index.html");
+  const faq = h.match(/<div class="faq" id="faq-list">([\s\S]*?)\n      <\/div>/)[1];
+  assert.equal((faq.match(/class="faq-item"/g) || []).length, 7);
+  assert.match(faq, /¿Tengo que firmar contrato de permanencia\?/);
+  assert.match(faq, /aria-controls="faq-r1"/);
+  assert.ok(!/const FAQS/.test(leer("js/site.js")), "los textos no deben quedar repetidos en el script");
+});
+
+test("teclado y lectores de pantalla: el foco sigue al paso y cada control dice qué hace", () => {
+  const js = leer("js/site.js").replace(/\r\n/g, "\n");
+  assert.match(js.match(/function goNext\(errEl\) \{[\s\S]*?\n    \}/)[0], /enfocarPaso\(\)/, "al avanzar, el foco tiene que ir al paso nuevo");
+  for (const id of ["cw-step1", "cw-step2", "cw-step3", "cw-done"]) assert.match(leer("index.html"), new RegExp(`id="${id}" tabindex="-1"`));
+  assert.match(js, /"Agregar uno: " \+ a\.label/, "los botones + tienen que nombrar su actividad");
+  assert.match(js, /btn\.setAttribute\("aria-pressed", String\(btn\.dataset\.uso === s\.uso\)\)/);
+  assert.match(leer("index.html"), /id="inx-mapa"[^>]*aria-label="Mapa:/);
+  for (const p of PAGINAS) assert.match(leer(p), /<a class="skip-link" href="#contenido">/, `${p} no tiene enlace para saltar al contenido`);
+  assert.match(leer("prueba-de-velocidad.html"), /id="reading" aria-live="polite"/, "el resultado de la prueba tiene que anunciarse");
+  for (const css of ["css/site.css", "css/speedtest.css"]) {
+    assert.match(leer(css), /prefers-reduced-motion:reduce\)\{[^\n]*html\{scroll-behavior:auto\}/, `${css}: sin movimiento suave para quien lo pidió`);
+  }
+});
+
 test("security.txt dice a quién avisar de una falla y no está vencido", () => {
   const t = leer(".well-known/security.txt");
   assert.match(t, /^Contact: https:\/\//m);

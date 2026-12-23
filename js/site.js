@@ -8,16 +8,6 @@
     local: "oficina o varios locales",
   };
 
-  const FAQS = [
-    { q: "¿Qué gano con fibra óptica frente a lo que tengo ahora?", a: "La fibra lleva la señal en luz por un cable dedicado hasta tu casa. No se degrada con la distancia como el cobre ni se reparte entre los vecinos como el internet por radio, y la latencia es más baja y más estable: eso es justo lo que se siente en videollamadas, clases y juegos en línea." },
-    { q: "¿Tengo que firmar contrato de permanencia?", a: "No. El servicio es mes a mes. Si te mudas o ya no lo necesitas, nos avisas y listo, sin penalidades ni letra chica." },
-    { q: "¿Cuánto se demora la instalación?", a: "Apenas confirmamos que la red llega a tu dirección coordinamos la visita contigo y te damos la fecha exacta en ese momento. No te dejamos esperando una llamada que nunca llega." },
-    { q: "¿Sirve para teletrabajo, clases en línea y juegos?", a: "Sí, es justamente para lo que mejor rinde la fibra. La latencia baja y estable es lo que evita que se te congele la videollamada o que el juego te saque en el peor momento." },
-    { q: "¿Lo puedo tener en mi negocio?", a: "Sí. Instalamos en casas, locales y oficinas. Cuéntanos cuántos equipos se conectan y qué necesitas que funcione siempre (punto de venta, cámaras, facturación) y te decimos qué plan te sirve." },
-    { q: "¿Qué pasa si se va la luz?", a: "El router necesita energía, así que sin luz en tu casa no hay WiFi aunque la red esté bien. Si necesitas seguir conectado durante los cortes, un UPS pequeño para el router resuelve el problema y te ayudamos a elegirlo." },
-    { q: "¿Y si todavía no llegan a mi sector?", a: "Déjanos tus datos igual. La red crece barrio por barrio y priorizamos las zonas donde ya hay gente esperando, así que registrarte sí ayuda a que lleguemos antes. Te avisamos apenas tengamos red ahí." },
-  ];
-
   const ACTIVIDADES = [
     { id: "k4", label: "Pantallas en 4K", need: 25, color: "#21b5ea" },
     { id: "juego", label: "Jugando en línea", need: 15, color: "#4cc6f0" },
@@ -124,6 +114,7 @@
 
       document.querySelectorAll("#cw-usos [data-uso]").forEach((btn) => {
         btn.classList.toggle("is-on", btn.dataset.uso === s.uso);
+        btn.setAttribute("aria-pressed", String(btn.dataset.uso === s.uso));
       });
       document.querySelectorAll("#cw-tamanos [data-tamano]").forEach((btn) => {
         const on = btn.dataset.tamano === s.tamano;
@@ -172,12 +163,52 @@
       btn.addEventListener("click", () => { state.tamano = btn.dataset.tamano; render(); });
     });
 
+    /*
+      Cada paso deja una entrada en el historial del navegador, con el número de paso y nada más: la dirección no cambia y
+      ningún dato de la persona va en ella. En el celular «Atrás» es el gesto de siempre, y antes sacaba a la persona de la
+      página con el formulario a medio llenar. Las entradas que crean los enlaces internos (#planes…) se marcan con el paso
+      en que estaba, para que volver por ellas no la regrese al paso 1.
+    */
+    let pasoMaximo = 1;
+    const marcarEntrada = () => {
+      try { history.replaceState(Object.assign({}, history.state, { inxPaso: state.step }), ""); } catch (e) { /* sin historial: sigue igual */ }
+    };
+    marcarEntrada();
+    window.addEventListener("hashchange", marcarEntrada);
+    window.addEventListener("popstate", (e) => {
+      const paso = (e.state && e.state.inxPaso) || 1;
+      if (paso === state.step || paso > pasoMaximo) return;
+      setError(el.err1, "");
+      state.step = paso;
+      render();
+      enfocarPaso();
+      const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("form").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+    });
+    // Los botones «Volver» del formulario hacen lo mismo que «Atrás», así el historial no se desordena.
+    function volverA(paso) {
+      if (history.state && history.state.inxPaso === state.step && state.step > 1) { history.back(); return; }
+      setError(el.err1, "");
+      state.step = paso;
+      render();
+      enfocarPaso();
+    }
+
     function goNext(errEl) {
       const err = validate();
       setError(errEl, err);
       if (err) return;
       state.step += 1;
+      pasoMaximo = Math.max(pasoMaximo, state.step);
+      try { history.pushState({ inxPaso: state.step }, ""); } catch (e) { /* sin historial: sigue igual */ }
       render();
+      enfocarPaso();
+    }
+    // El paso que se acaba de abrir recibe el foco: el botón que se tocó desaparece, y sin esto el teclado y el lector de
+    // pantalla volvían al principio de la página sin decir nada.
+    function enfocarPaso() {
+      const panel = state.step >= 4 ? el.done : [el.step1, el.step2, el.step3][state.step - 1];
+      if (panel) panel.focus({ preventScroll: true });
     }
     document.getElementById("cw-next1").addEventListener("click", () => goNext(el.err1));
     document.getElementById("cw-next2").addEventListener("click", () => goNext(el.err2));
@@ -204,10 +235,11 @@
       });
     }
 
-    document.getElementById("cw-back2").addEventListener("click", () => { state.step = 1; setError(el.err1, ""); render(); });
-    document.getElementById("cw-back3").addEventListener("click", () => { state.step = 2; setError(el.err2, ""); render(); });
+    document.getElementById("cw-back2").addEventListener("click", () => volverA(1));
+    document.getElementById("cw-back3").addEventListener("click", () => volverA(2));
     document.getElementById("cw-reset").addEventListener("click", () => {
       state.step = 1; state.uso = ""; state.tamano = ""; state.nombre = "";
+      pasoMaximo = 1;
       state.lat = null; state.lng = null; state.direccion = ""; state.referencia = "";
       el.nombre.value = "";
       if (window.INEXT_MAPA) window.INEXT_MAPA.limpiar();
@@ -254,6 +286,9 @@
         '<button type="button" class="icon-btn" data-inc aria-label="Agregar uno">+</button>' +
         "</div>";
       row.querySelector(".activity-label").textContent = a.label;
+      // Diez botones iguales («Agregar uno») no le dicen nada a un lector de pantalla: cada uno nombra su actividad.
+      row.querySelector("[data-dec]").setAttribute("aria-label", "Quitar uno: " + a.label);
+      row.querySelector("[data-inc]").setAttribute("aria-label", "Agregar uno: " + a.label);
       row.querySelector("[data-detail]").textContent = a.need + " Mbps cada una";
       row.querySelector("[data-dec]").addEventListener("click", () => bump(a.id, -1));
       row.querySelector("[data-inc]").addEventListener("click", () => bump(a.id, 1));
@@ -322,6 +357,7 @@
       });
 
       el.range.value = String(s.mbps);
+      el.range.setAttribute("aria-valuetext", s.mbps + " Mbps");
       el.presets.querySelectorAll("[data-preset]").forEach((btn) => {
         btn.classList.toggle("is-on", Number(btn.dataset.preset) === s.mbps);
       });
@@ -352,20 +388,11 @@
       });
     }
 
-    FAQS.forEach((f, i) => {
-      const item = document.createElement("div");
-      item.className = "faq-item";
-      item.innerHTML =
-        '<button type="button" class="faq-question" aria-expanded="false">' +
-        '<span data-q></span><span class="faq-sign" aria-hidden="true"></span></button>' +
-        '<p class="faq-answer" hidden></p>';
-      item.querySelector("[data-q]").textContent = f.q;
-      item.querySelector(".faq-answer").textContent = f.a;
+    list.querySelectorAll(".faq-item").forEach((item, i) => {
       item.querySelector(".faq-question").addEventListener("click", () => {
         openIndex = openIndex === i ? -1 : i;
         render();
       });
-      list.appendChild(item);
     });
 
     render();

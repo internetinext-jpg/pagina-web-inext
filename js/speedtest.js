@@ -897,6 +897,8 @@
     el.value.textContent = fmtLive(state.dl);
     el.unitArrow.textContent = "↓";
     el.again.hidden = false;
+    // «Iniciar» ya no existe: el foco pasa a «Repetir», que es lo que sigue (antes quedaba en <body>).
+    el.again.focus({ preventScroll: true });
     el.dlValue.textContent = fmt(state.dl);
     el.ulValue.textContent = fmt(state.ul);
     renderQuality();
@@ -929,10 +931,12 @@
   el.printBtn.addEventListener("click", () => window.print());
   el.tabChart.addEventListener("click", () => {
     el.tabChart.classList.add("is-on"); el.tabLog.classList.remove("is-on");
+    el.tabChart.setAttribute("aria-pressed", "true"); el.tabLog.setAttribute("aria-pressed", "false");
     el.viewChart.hidden = false; el.viewLog.hidden = true;
   });
   el.tabLog.addEventListener("click", () => {
     el.tabLog.classList.add("is-on"); el.tabChart.classList.remove("is-on");
+    el.tabLog.setAttribute("aria-pressed", "true"); el.tabChart.setAttribute("aria-pressed", "false");
     el.viewLog.hidden = false; el.viewChart.hidden = true;
   });
 })();

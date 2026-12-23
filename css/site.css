@@ -421,7 +421,11 @@ select.input option{background:#0d0f11;color:#fff}
 @keyframes inx-line{from{opacity:0;transform:translateY(.42em);clip-path:inset(0 0 58% 0)}to{opacity:1;transform:none;clip-path:inset(-8% -2% -8% -2%)}}
 @keyframes inx-pop{from{opacity:0;transform:scale(.97) translateY(12px)}to{opacity:1;transform:none}}
 .rise{animation:inx-up .8s cubic-bezier(.16,1,.3,1) both}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* El paso que recibe el foco por código no necesita marco: el foco va dentro, a sus campos. */
+#cw-step1:focus,#cw-step2:focus,#cw-step3:focus,#cw-done:focus,main:focus{outline:none}
+/* El mapa recorta el anillo de foco general (overflow:hidden): va por dentro. */
+.mapbox .leaflet-container:focus-visible{outline:2px solid var(--cy);outline-offset:-3px}
 
 @media (max-width:960px){
   .speed__grid{grid-template-columns:minmax(0,1fr)}

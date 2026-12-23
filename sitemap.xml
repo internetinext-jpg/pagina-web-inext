@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://internet.somosinext.com/</loc>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://internet.somosinext.com/prueba-de-velocidad.html</loc>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://internet.somosinext.com/informacion-regulatoria.html</loc>
-    <priority>0.5</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
